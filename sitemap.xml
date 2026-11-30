@@ -145,6 +145,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-deepseek-v4.1-flash-sushi-v181-vision/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-hy4-flash-sushi-v180-temp0/</loc>
   </url>
   <url>
@@ -410,6 +413,12 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-deepseek-v4.1-flash-sushi-v181-temp0/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-deepseek-v4.1-flash-sushi-v181-vision/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-hy4-flash-sushi-v180-temp0/</loc>
