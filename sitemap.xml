@@ -160,6 +160,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-deepseek-v41-flash-sushi-v181-tenaz-fx/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-hy4-flash-sushi-v180-tenaz-fx/</loc>
   </url>
   <url>
@@ -437,6 +440,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-ledger-tensorfold-native/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-deepseek-v41-flash-sushi-v181-tenaz-fx/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-gpt-6-2-astra-codex/</loc>
