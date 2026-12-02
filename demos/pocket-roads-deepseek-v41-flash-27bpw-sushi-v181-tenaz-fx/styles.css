@@ -1,0 +1,701 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('assets/fonts/barlow-condensed-extrabold-italic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/ibm-plex-mono-medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --dusk-ink: #070b16;
+  --dusk-deep: #0d1426;
+  --dusk-panel: rgba(13, 20, 38, 0.72);
+  --dusk-line: rgba(255, 214, 190, 0.18);
+  --dusk-text: #f6ede4;
+  --dusk-dim: #a9b3c9;
+  --ember: #ff7444;
+  --ember-soft: #ffb08a;
+  --ice: #7fd4ff;
+  --pad-size: clamp(64px, 11vh, 96px);
+  --safe: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dusk-ink);
+  color: var(--dusk-text);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--dusk-ink);
+}
+
+/* ---------- ready screen ---------- */
+
+.ready-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.app[data-state='driving'] .ready-screen,
+.app[data-state='paused'] .ready-screen,
+.app[data-state='finished'] .ready-screen {
+  opacity: 0;
+}
+
+.ready-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: saturate(1.05) brightness(0.92);
+}
+
+.ready-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 11, 22, 0.55) 0%, rgba(7, 11, 22, 0) 38%, rgba(7, 11, 22, 0.86) 100%),
+    radial-gradient(120% 70% at 50% 100%, rgba(255, 116, 68, 0.22), transparent 60%);
+}
+
+.ready-copy {
+  position: relative;
+  z-index: 1;
+  /* R35: keep the hint/title above the control pads (pad height + controls
+     bottom offset + safe area + a breathing gap). */
+  padding: 0 clamp(20px, 5vw, 64px)
+    calc(var(--pad-size) + 14px + var(--safe) + clamp(12px, 3vh, 28px));
+  max-width: 46rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ember-soft);
+}
+
+.ready-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 9vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.ready-sub {
+  margin: 0.7rem 0 0;
+  max-width: 30rem;
+  color: var(--dusk-dim);
+  font-size: clamp(0.78rem, 1.7vw, 0.95rem);
+  line-height: 1.55;
+}
+
+.ready-hint {
+  margin: 1.1rem 0 0;
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--dusk-line);
+  border-radius: 999px;
+  background: var(--dusk-panel);
+  color: var(--dusk-text);
+  font-size: clamp(0.68rem, 1.5vw, 0.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  gap: clamp(10px, 2vw, 26px);
+  align-items: flex-start;
+  padding: clamp(10px, 2.2vh, 20px) clamp(12px, 3vw, 30px);
+  background: linear-gradient(180deg, rgba(7, 11, 22, 0.72), rgba(7, 11, 22, 0));
+  pointer-events: none;
+}
+
+.hud-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--ember);
+  background: var(--dusk-panel);
+  border-radius: 0 6px 6px 0;
+}
+
+.hud-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dusk-dim);
+}
+
+.hud-value {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-unit {
+  font-size: 0.6rem;
+  color: var(--dusk-dim);
+}
+
+.hud-mute {
+  margin-left: auto;
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--dusk-line);
+  border-radius: 999px;
+  background: var(--dusk-panel);
+  color: var(--dusk-text);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hud-mute[aria-pressed='true'] {
+  color: var(--ember-soft);
+  border-color: var(--ember);
+}
+
+.hud-mode {
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--dusk-line);
+  border-radius: 999px;
+  background: var(--dusk-panel);
+  color: var(--dusk-text);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hud-mode[aria-pressed='true'] {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+
+/* ---------- control pads ---------- */
+
+.controls {
+  position: absolute;
+  inset: auto 0 calc(14px + var(--safe)) 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 clamp(12px, 3vw, 34px);
+  pointer-events: none;
+}
+
+.pad {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.pad-key {
+  width: var(--pad-size);
+  height: var(--pad-size);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--dusk-line);
+  border-radius: 18px;
+  background: var(--dusk-panel);
+  color: var(--dusk-text);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  backdrop-filter: blur(6px);
+  transition: transform 90ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.pad-key:active,
+.pad-key[data-active='true'] {
+  transform: translateY(2px) scale(0.97);
+  border-color: var(--ember);
+  background: rgba(255, 116, 68, 0.24);
+}
+
+.pad-steer .pad-key {
+  font-size: 1.1rem;
+}
+
+.pad-pedal .pad-throttle {
+  border-color: rgba(255, 176, 138, 0.5);
+  background: rgba(255, 116, 68, 0.18);
+}
+
+.pad-pedal .pad-brake {
+  border-color: rgba(127, 212, 255, 0.35);
+}
+
+/* ---------- overlays ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 11, 22, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+/* R13/R14: during physical setup the player must see the road and the placement
+   marker to choose the toy's position, so this overlay only tints the scene
+   instead of covering it with the shared near-black blur. */
+#setup-overlay {
+  background: rgba(7, 11, 22, 0.18);
+  backdrop-filter: none;
+}
+
+/* ---------- pause (R26/R27) ---------- */
+
+.pause-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  max-width: 26rem;
+  padding: clamp(20px, 4vw, 34px) clamp(24px, 5vw, 48px);
+  border: 1px solid var(--dusk-line);
+  border-radius: 20px;
+  background: var(--dusk-panel);
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.pause-eyebrow {
+  margin: 0;
+  font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ember-soft);
+}
+
+.pause-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pause-copy {
+  margin: 0;
+  max-width: 22rem;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+  line-height: 1.5;
+  color: var(--dusk-dim);
+}
+
+.pause-resume {
+  margin-top: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.7rem 1.9rem;
+  border: 1px solid rgba(255, 214, 190, 0.4);
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--dusk-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.pause-resume:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+/* ---------- physical setup (R13/R14) ---------- */
+
+.hud-setup {
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--dusk-line);
+  border-radius: 999px;
+  background: var(--dusk-panel);
+  color: var(--dusk-text);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hud-setup:hover,
+.hud-setup:focus-visible {
+  border-color: var(--ember);
+  color: var(--ember-soft);
+}
+
+.setup-panel {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 34rem;
+  padding: clamp(20px, 4vw, 36px) clamp(24px, 5vw, 52px);
+  border: 1px solid var(--dusk-line);
+  border-radius: 20px;
+  background: var(--dusk-panel);
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.setup-eyebrow {
+  margin: 0;
+  font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ember-soft);
+}
+
+.setup-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.setup-copy {
+  margin: 0;
+  max-width: 26rem;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+  line-height: 1.5;
+  color: var(--dusk-dim);
+}
+
+.setup-confirm {
+  margin-top: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.7rem 1.9rem;
+  border: 1px solid rgba(255, 214, 190, 0.4);
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--dusk-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.setup-confirm:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+/* The marker is fixed to the viewport so its percentages match the normalized
+   anchor exactly; the panel sits above it (z-index 2) and stays clickable. */
+.placement-marker {
+  position: fixed;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid var(--ice);
+  border-radius: 50%;
+  background: rgba(127, 212, 255, 0.18);
+  box-shadow: 0 0 0 6px rgba(127, 212, 255, 0.12), 0 0 22px rgba(127, 212, 255, 0.5);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.placement-marker::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--ice);
+}
+
+.placement-marker[hidden] {
+  display: none;
+}
+
+/* ---------- result screen ---------- */
+
+.result-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: clamp(22px, 5vw, 46px) clamp(30px, 7vw, 76px);
+  border: 1px solid var(--dusk-line);
+  border-radius: 20px;
+  background: var(--dusk-panel);
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.result-eyebrow {
+  margin: 0;
+  font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ember-soft);
+}
+
+.result-medal {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--dusk-text);
+}
+
+.result-medal[data-medal='gold'] {
+  color: #ffd76a;
+}
+
+.result-medal[data-medal='silver'] {
+  color: #d7e2f2;
+}
+
+.result-medal[data-medal='bronze'] {
+  color: var(--ember-soft);
+}
+
+.result-time {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 2.1rem);
+  letter-spacing: 0.08em;
+  color: var(--dusk-text);
+}
+
+.result-best {
+  margin: 0;
+  font-size: clamp(0.85rem, 2.4vw, 1rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ember-soft);
+}
+
+.result-best[hidden] {
+  display: none;
+}
+
+.result-replay {
+  margin-top: 0.7rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.7rem 1.9rem;
+  border: 1px solid rgba(255, 214, 190, 0.4);
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--dusk-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.result-replay:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+/* ---------- breakpoints ---------- */
+
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --pad-size: clamp(54px, 15vh, 72px);
+  }
+
+  .ready-copy {
+    /* R35: same pad clearance as the base rule, tightened for compact heights. */
+    padding-bottom: calc(var(--pad-size) + 14px + var(--safe) + clamp(10px, 3vh, 20px));
+  }
+
+  .ready-title {
+    font-size: clamp(2rem, 7vw, 3.4rem);
+  }
+
+  .ready-sub,
+  .ready-hint {
+    display: none;
+  }
+
+  /* R35: the HUD must fit a compact landscape viewport without pushing the
+     setup/mode buttons past the right edge. Let it wrap as a safety net and
+     tighten gaps, padding and type so the row fits on one line. */
+  .hud {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 6px 10px;
+  }
+
+  .hud-cell {
+    padding: 0.2rem 0.45rem;
+  }
+
+  .hud-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hud-value {
+    font-size: clamp(0.9rem, 2.4vw, 1.2rem);
+  }
+
+  .hud-unit {
+    font-size: 0.5rem;
+  }
+
+  .hud-mute,
+  .hud-mode,
+  .hud-setup {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hud-mute {
+    margin-left: auto;
+  }
+
+  /* R35: dock the setup panel to the top-left corner at compact heights so the
+     marker's top-clamp area (y >= 0.55) stays clear and the confirm button is
+     the hit target. The panel keeps its z-index above the marker. */
+  #setup-overlay {
+    place-items: start start;
+    align-content: start;
+    padding: 8px;
+  }
+
+  .setup-panel {
+    justify-items: start;
+    max-width: min(20rem, 46vw);
+    padding: 10px 14px;
+    gap: 0.35rem;
+    text-align: left;
+  }
+
+  .setup-title {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+  }
+
+  .setup-copy {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .setup-confirm {
+    margin-top: 0.25rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 560px) {
+  .ready-art {
+    object-position: center 55%;
+  }
+
+  .hud {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ready-screen,
+  .pad-key {
+    transition: none;
+  }
+}
