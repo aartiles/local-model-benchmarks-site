@@ -42,24 +42,88 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 3 December 2026</span><span>84 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 3 December 2026</span><span>88 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
         <p class="label">Workload &middot; Agentic scene · voxel garden &middot; Revision 1</p>
         <h1 class="display sheet__title">Voxel Pagoda Garden</h1>
-        <p class="lede">One prompt to a coding agent: a creative, detailed voxel scene of a pagoda in a garden with cherry blossoms, in a single HTML file that opens in Chrome. One Pi session, no runner. Qwen 3.8 Flash Next set the first result; Hy4-Flash repeated the same prompt, once with Qwen&#x27;s settings where Hy4 allows and once with Hy4&#x27;s defaults; Ternary Bonsai 2.5 27B on Splash repeated it at temperature 0 and 0.9; DeepSeek-V4.1-Flash on Sushi failed with the Hy4 settings and then completed with vision, temperature 0.6 and a 49K output limit, and completed again with its 2.7 bpw pack, on Sushi 1.8.1 and on the looped-decoder pre-release.</p>
+        <p class="lede">One prompt to a coding agent: a creative, detailed voxel scene of a pagoda in a garden with cherry blossoms, in a single HTML file that opens in Chrome. One Pi session, no runner. Qwen 3.8 Flash Next set the first result; Hy4-Flash repeated the same prompt, once with Qwen&#x27;s settings where Hy4 allows and once with Hy4&#x27;s defaults; Ternary Bonsai 2.5 27B on Splash repeated it at temperature 0 and 0.9; DeepSeek-V4.1-Flash on Sushi failed with the Hy4 settings and then completed with vision, temperature 0.6 and a 49K output limit, and completed again with its 2.7 bpw pack, on Sushi 1.8.1 and on the looped-decoder pre-release. Qwen 3.8 Flash Next returned on its STQ 2.75 bpw pack with Sushi&#x27;s looped decoder: three runs with the loop, which produced two broken pages and one without colour, and one without, which completed.</p>
         <div class="actions">
-          <a href="#runs">Compare 9 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 13 attempts <span aria-hidden="true">&darr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">9 recorded attempts</p>
+          <p class="label">13 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-noloop-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A five-tier pagoda with dark tiered roofs and red lit walls on a square grass island at dusk, with large pink cherry trees, dark pines and a red maple, a red torii glowing at the left, a koi pond with a glowing lantern, falling petals and fireflies, under a violet sky with purple voxel clouds and a flock of birds; the title Pagoda at Dusk at bottom left above a controls hint.">
+              <figcaption>Voxel Pagoda Garden · Qwen 3.8 Flash Next STQ 2.75 bpw + Sushi 1.9.0-dev3, no loop + Pi · vision, temperature 0 · headless capture of the published build at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">3 December 2026</p>
+              <h3>Qwen 3.8 Flash Next (STQ 2.75 bpw)</h3>
+              <p class="note">Sushi 1.9.0-dev3, looped decoder off, vision, temperature 0, 32K output, 131K context, GPU wired limit 60,000 MB · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">The twin of the three loop runs with the loop off. Completed in 541 s with 15 requests and 24,857 output tokens. It ran the page&#x27;s script in Node against a Three.js stub, found the clouds empty and fixed them, but never looked at the page. A five-tier pagoda with red walls on a square island at dusk, with cherry trees, pines, a maple, a torii, a koi pond, fireflies and voxel clouds, built on Three.js loaded from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-noloop/">Play the build <span aria-hidden="true">&#8599;</span></a>
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-noloop/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-loop2-run3-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A five-tier pagoda on a voxel island with cherry trees, a torii, lanterns and a pond under a pale blue sky, all in white and grey apart from red falling petals, a few lit yellow windows and a strip of blue water; the title Voxel Pagoda Garden at top left and auto-rotate, toggle-dusk and reset-view buttons at the bottom.">
+              <figcaption>Voxel Pagoda Garden · Qwen 3.8 Flash Next STQ 2.75 bpw + Sushi 1.9.0-dev3, looped decoder at depth 2 + Pi, run 3 · renders nearly colourless as the run left it: the voxel materials are created without their colours · headless capture of the published build at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">3 December 2026</p>
+              <h3>Qwen 3.8 Flash Next (STQ 2.75 bpw)</h3>
+              <p class="note">Sushi 1.9.0-dev3, looped decoder at depth 2, vision, temperature 0, 32K output, 131K context, GPU wired limit 60,000 MB · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session partial</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">The third loop run. Wrote the page in 341 s with 5 requests and checked only its syntax. It renders a five-tier pagoda with cherry trees, a torii, lanterns and a pond, but nearly all of it is white: the voxel materials are created without their colours. Published as it came out. Three.js from a CDN.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-loop2-run3/">Play the build <span aria-hidden="true">&#8599;</span></a>
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-loop2-run3/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+
+            <header class="compare__head">
+              <p class="label">3 December 2026</p>
+              <h3>Qwen 3.8 Flash Next (STQ 2.75 bpw)</h3>
+              <p class="note">Sushi 1.9.0-dev3, looped decoder at depth 2, vision, temperature 0, 32K output, 131K context, GPU wired limit 60,000 MB · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session failed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">The second loop run. Wrote the page in its first reply and checked only its syntax. Failed: a path loop counts the wrong way and never ends, so the page hangs before its first frame. 244 s, 4 requests.</p>
+            <div class="actions compare__actions">
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-loop2-run2/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+
+            <header class="compare__head">
+              <p class="label">3 December 2026</p>
+              <h3>Qwen 3.8 Flash Next (STQ 2.75 bpw)</h3>
+              <p class="note">Sushi 1.9.0-dev3, looped decoder at depth 2, vision, temperature 0, 32K output, 131K context, GPU wired limit 60,000 MB · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session failed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">The first loop run. Wrote the page in its second reply and checked only its syntax. Failed: a railing loop has no increment, so voxels pile up until the browser throws a RangeError and nothing is drawn. 249 s, 4 requests.</p>
+            <div class="actions compare__actions">
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen38-flash-next-stq275-sushi-v190dev3-loop2-run1/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
           <article class="compare__item">
             <figure class="capture capture--inline">
               <img src="../../assets/screenshots/pagoda-garden-deepseek-v4.1-flash-27bpw-sushi-v181-loop-vision-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A five-tier pagoda with teal roofs, gold trim and red pillars on a floating island crowded with pink cherry trees and pines, with a red torii, a waterfall falling off the island&#x27;s edge into a sea of voxel clouds, and two small floating islands with cherry trees, under a dusk sky with a pale sun and falling petals; the title Sakura Pagoda at top left, the controls hint at bottom left and pause-orbit and reset-view buttons at bottom right.">
@@ -220,7 +284,7 @@
 
       <details class="disclosure">
         <summary>Task requirements &amp; full brief</summary>
-        <div class="disclosure__body"><p>The same prompt, byte for byte, in each run; it is not published. The Hy4-Flash runs differ from the Qwen run in engine version (Sushi 1.8.0 against 1.0.5), Pi version, drafter (DFly2 against MTP), thinking level (Hy4 has no medium, so it ran at high with a 16,384-token budget) and working folder (empty against one with unrelated files). The Bonsai runs use Splash 1.7.3, a DFlash2 draft made for Qwen 3.8 27B and Pi&#x27;s medium thinking as medium, with no thinking budget. The DeepSeek runs use Sushi 1.8.1 with the routed experts streamed from the SSD, DSpark drafts and no thinking budget; its completed runs are set up for the best result, not for parity, the 2.7 bpw run differs from the 1.75 bpw run only in the pack and the SSD budget, and the loop run differs from the 2.7 bpw run only in the engine build. Throughput is compared in the temperature 0 reports rather than in charts, because the Qwen record states its decode figure as a weighted mean of request rates. Each build is a single run.</p><ul>            <li>Design an elaborate, colourful voxel scene of a pagoda in a garden with trees, including cherry blossoms.</li>
+        <div class="disclosure__body"><p>The same prompt, byte for byte, in each run; it is not published. The Hy4-Flash runs differ from the Qwen run in engine version (Sushi 1.8.0 against 1.0.5), Pi version, drafter (DFly2 against MTP), thinking level (Hy4 has no medium, so it ran at high with a 16,384-token budget) and working folder (empty against one with unrelated files). The Bonsai runs use Splash 1.7.3, a DFlash2 draft made for Qwen 3.8 27B and Pi&#x27;s medium thinking as medium, with no thinking budget. The DeepSeek runs use Sushi 1.8.1 with the routed experts streamed from the SSD, DSpark drafts and no thinking budget; its completed runs are set up for the best result, not for parity, the 2.7 bpw run differs from the 1.75 bpw run only in the pack and the SSD budget, and the loop run differs from the 2.7 bpw run only in the engine build. The Flash Next runs of 3 December use the STQ 2.75 bpw pack on Sushi 1.9.0-dev3 with vision, temperature 0, a 32,768-token output limit and the GPU wired limit raised to 60,000 MB; the loop runs and the no-loop run differ only in the loop flag. Throughput is compared in the temperature 0 reports rather than in charts, because the Qwen record states its decode figure as a weighted mean of request rates. Each build is a single run.</p><ul>            <li>Design an elaborate, colourful voxel scene of a pagoda in a garden with trees, including cherry blossoms.</li>
             <li>Use any libraries, but deliver one HTML file that can be pasted and opened in Chrome.</li></ul></div>
       </details>
 
