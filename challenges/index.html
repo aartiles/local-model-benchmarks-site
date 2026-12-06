@@ -42,7 +42,7 @@
         <a class="wordmark" href="../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../runs/">Runs</a><a href="../challenges/" aria-current="page">Challenges</a><a href="../demos/">Builds</a><a href="../prompts/">Prompts</a><a href="../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 5 December 2026</span><span>94 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 6 December 2026</span><span>98 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -107,7 +107,7 @@
 <article class="catalogue__item" id="raycaster-shooter">
           <figure class="capture capture--inline"><a href="../challenges/raycaster-shooter/" aria-label="Raycaster Shooter · Qwen 3.8 27B pi-adapted + Splash 1.7.0 + Tenaz main + Pi, run 2 · spawn view of the archived build at 1280×720"><img src="../assets/screenshots/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2-gameplay.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="First-person spawn view: brick walls, a closed panelled wooden door ahead, a barrel partly hidden behind the right wall edge, a tiled floor and ceiling, the gun, a small minimap, the health and ammo bars and a strip of four coloured control bars"></a></figure>
           <h3 class="index__title"><a href="../challenges/raycaster-shooter/">Raycaster Shooter</a></h3>
-          <p class="catalogue__meta">23 local runs</p>
+          <p class="catalogue__meta">24 local runs</p>
           <p>An early-90s style first-person shooter on a plain 2D canvas, planned into tasks and built by local models session by session; compare whole setups.</p>
           <div class="actions"><a href="../challenges/raycaster-shooter/">Compare attempts →</a></div>
         </article>
@@ -192,18 +192,18 @@
           <div class="actions"><a href="../runs/digger-arcade/">Run sheet →</a><a href="../demos/digger-arcade/">Play build ↗</a></div>
         </article>
 <article class="catalogue__item" id="pagoda-garden">
-          <figure class="capture capture--inline"><a href="../challenges/pagoda-garden/" aria-label="Voxel Pagoda Garden · Qwen4-35B-A3B UD-Q4_K_M + Splash 1.7.6 + fx · vision, effort xhigh, run 2, as the run left it when the operator stopped it · headless capture of the published build at 1600×900"><img src="../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v176-fx-xhigh-run2-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A close view of a voxel garden after the opening camera sweep: a dark pagoda with red and white bands rising out of frame at the left, large pink cherry trees and green trees, grey lanterns, a red and black torii in the foreground, flower voxels and glowing petals, with two flat pale pyramids floating in a blue sky; the title Sakura Pagoda Garden at top left and an auto-spin button and petals slider at bottom left."></a></figure>
+          <figure class="capture capture--inline"><a href="../challenges/pagoda-garden/" aria-label="Voxel Pagoda Garden · Qwen4-35B-A3B 8-bit + MLX-Serve 26.12.1 with MTP + Pi · vision, thinking high, temperature 0.80 · headless capture of the published build at 1600×900"><img src="../assets/screenshots/pagoda-garden-qwen4-35b-a3b-mlx8bit-mlx-serve-v26121-pi-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square floating grass island seen from above with a tall five-storey pagoda with dark roofs, red bands and gold corners rising to a gold spire that touches the top edge, pink cherry trees, green trees and orange maples, a red torii whose black top beam disappears into a cherry tree, flower voxels and falling petals, block clouds and a pale sun in a flat pale grey sky; the title Sakura Pagoda Garden and an orbit hint at top left."></a></figure>
           <h3 class="index__title"><a href="../challenges/pagoda-garden/">Voxel Pagoda Garden</a></h3>
-          <p class="catalogue__meta">18 local runs</p>
-          <p>A voxel pagoda garden in one HTML file from a single prompt to Pi or fx; Qwen 3.8 Flash Next, two Hy4-Flash repeats, two Ternary Bonsai 2.5 repeats, four DeepSeek-V4.1-Flash runs, four Flash Next runs with and without the looped decoder and five Qwen4-35B-A3B runs.</p>
+          <p class="catalogue__meta">20 local runs</p>
+          <p>A voxel pagoda garden in one HTML file from a single prompt to Pi or fx; Qwen 3.8 Flash Next, two Hy4-Flash repeats, two Ternary Bonsai 2.5 repeats, four DeepSeek-V4.1-Flash runs, four Flash Next runs with and without the looped decoder and seven Qwen4-35B-A3B runs, five on Splash and two on MLX-Serve.</p>
           <div class="actions"><a href="../challenges/pagoda-garden/">Compare attempts →</a></div>
         </article>
 <article class="catalogue__item" id="llmprobe-performance">
           <div class="suite-preview"><strong>Inference suite</strong><p>Latency · decode · cache</p><p>4K / 16K / 64K context</p></div>
-          <h3 class="index__title"><a href="../runs/llmprobe-mlx-serve/">LLMProbe performance suite</a></h3>
-          <p class="catalogue__meta">2 local runs</p>
-          <p>The same checkpoint served by Sushi and MLX-Serve. Inspect decode, latency and cache behaviour at each context rung, including the 64K memory-admission limit.</p>
-          <div class="actions"><a href="../runs/llmprobe-mlx-serve/">MLX-Serve sheet →</a><a href="../runs/llmprobe-sushi/">Sushi sheet →</a></div>
+          <h3 class="index__title"><a href="../runs/llmprobe-qwen4-35b-a3b-mlx8bit-mlx-serve-v26121/">LLMProbe performance suite</a></h3>
+          <p class="catalogue__meta">3 local runs</p>
+          <p>Qwen 3.8 Flash Next on Sushi and MLX-Serve, the same checkpoint on both, and Qwen4-35B-A3B 8-bit on MLX-Serve with MTP. Inspect decode, latency and cache behaviour at each context rung, including the 64K memory-admission limit.</p>
+          <div class="actions"><a href="../runs/llmprobe-qwen4-35b-a3b-mlx8bit-mlx-serve-v26121/">Qwen4-35B-A3B · MLX-Serve 26.12.1 sheet →</a><a href="../runs/llmprobe-mlx-serve/">Qwen 3.8 Flash Next · MLX-Serve 26.10.1 sheet →</a><a href="../runs/llmprobe-sushi/">Qwen 3.8 Flash Next · Sushi 1.1.0 sheet →</a></div>
         </article></div>
       </section>
       <aside class="reading-note"><p>Judge a build against its task and recorded checks. Runtime speed answers a separate question. <a href="../method/">Measurement definitions and comparison limits</a>.</p></aside>
