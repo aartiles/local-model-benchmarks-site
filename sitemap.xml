@@ -52,6 +52,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/tenaz-explainer/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/time-slices-xl/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/whiteout-protocol/</loc>
   </url>
   <url>
@@ -269,6 +272,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/tenaz-explainer-sushi-v130/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/time-slices-xl-qwen38-flash-next-exl3-26-sushi-v192-pi/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/whiteout-protocol/</loc>
@@ -620,6 +626,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/tenaz-explainer-sushi-v130/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/time-slices-xl-qwen38-flash-next-exl3-26-sushi-v192-pi/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/whiteout-protocol-gpt-6-luna-codex/</loc>

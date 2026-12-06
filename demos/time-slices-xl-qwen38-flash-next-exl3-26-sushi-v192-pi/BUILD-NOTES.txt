@@ -1,0 +1,8 @@
+Time Slices XL
+Archived output of the 6 December 2026 Qwen 3.8 Flash Next EXL3 2.6 bpw / Sushi 1.9.2 / Pi run (one Pi session, no runner).
+index.html is the run's time-slices-xl.html, unchanged apart from the site's title and metadata block. It loads
+three.js 0.169.0 from jsDelivr, so it needs an internet connection; all models, textures and lettering are made in code.
+flight.mp4 is the run's 1920x1080 CRF 17 video (431 MB) re-encoded at 1280x720, CRF 27, to fit the site; poster.jpg
+is its frame at 2 s. The agent's source modules, capture scripts, stills and notes are not included.
+Prompt by RezAIT00 (https://github.com/RezAIT00/agent-demos/tree/main/prompts/time-slices-xl);
+the prompt itself is not included here.
