@@ -1,0 +1,496 @@
+/* Pocket Roads — Midnight Pass. Landscape-first shell.
+   Layout: canvas fills the viewport; steering pad on the left half, throttle
+   and brake pads side by side on the right half (R5); HUD along the top so it
+   never covers a thumb zone; overlays centred and transparent to pointer
+   events. T019 tunes sizes — keep the geometry rules here intact. */
+
+/* ---- supplied fonts (names and bytes unchanged, notices in assets/fonts) -- */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-extrabold-italic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/ibm-plex-mono-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- dusk palette -------------------------------------------------------- */
+:root {
+  --ink: #0b1020;
+  --ink-2: #131b31;
+  --frost: #e9f0ff;
+  --frost-dim: #9fb0cc;
+  --amber: #ffb347;
+  --gas: #7ee08a;
+  --brake: #ff7a6b;
+  --line: rgba(233, 240, 255, 0.18);
+  --pad: rgba(11, 16, 32, 0.42);
+  --pad-on: rgba(255, 179, 71, 0.28);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* T019 thumb ergonomics. The pads are corner-anchored and sized so they
+     cover the lower third of a landscape screen without reaching the viewport
+     centre (R5) or the horizon: the steer pad is the widest (analog travel)
+     and the pedals are narrower but separated by --gap, so a thumb aimed at
+     GAS does not brush BRAKE. The vh caps keep the road visible on short
+     viewports (compact landscape 844x390), the px floors keep every pad a
+     real target on a small desktop window. T002.shell-layout pins the rules
+     these values must satisfy: >= 120x120, steer right <= viewport centre,
+     pedals left >= centre, steer.right <= brake.left, no pedal overlap, and
+     #hud above every pad. */
+  --gap: clamp(10px, 1.3vw, 20px);
+  --pad-inset: clamp(10px, 1.6vh, 18px);
+  --steer-w: clamp(210px, 34vw, 470px);
+  --steer-h: clamp(170px, 56vh, 470px);
+  --pedal-w: clamp(130px, 20vw, 260px);
+  --pedal-h: clamp(150px, 48vh, 400px);
+  --hud-h: clamp(52px, 9vh, 76px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+  color: var(--frost);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- stage --------------------------------------------------------------- */
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  background: var(--ink);
+}
+
+/* ---- HUD ----------------------------------------------------------------- */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hud-h);
+  padding: calc(6px + var(--safe-t)) calc(10px + var(--safe-r)) 6px calc(10px + var(--safe-l));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  z-index: 30;
+  overflow: hidden; /* the strip's box is the truth: a long live readout (T019)
+                       can never paint past it onto the thumb pads below */
+  pointer-events: none; /* only the buttons answer taps */
+  font-size: clamp(11px, 1.5vh, 15px);
+  text-shadow: var(--shadow);
+}
+
+#hud-readouts {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 1.6vw, 22px);
+  min-width: 0;
+}
+
+.hud-item {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.hud-key {
+  color: var(--frost-dim);
+  font-size: 0.72em;
+  letter-spacing: 0.12em;
+}
+
+.hud-value {
+  color: var(--frost);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-unit {
+  color: var(--frost-dim);
+  font-size: 0.72em;
+}
+
+.hud-item--speed .hud-value {
+  font-family: "Barlow Condensed", "IBM Plex Mono", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 2.1em;
+  line-height: 1;
+  color: var(--amber);
+}
+
+/* The personal best of the mode in force (R23, T017). Dropped on the
+   compact landscape size, where the strip has no room for a fifth readout. */
+.hud-item--best .hud-value {
+  color: var(--frost-dim);
+}
+
+#hud-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--pad);
+}
+
+.segment {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--frost-dim);
+  font: inherit;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.segment.is-on {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.icon-btn,
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pad);
+  color: var(--frost);
+  font: inherit;
+  letter-spacing: 0.1em;
+  padding: 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.icon-btn[aria-pressed="true"] {
+  color: var(--frost-dim);
+  border-color: transparent;
+}
+
+.btn {
+  font-family: "Barlow Condensed", "IBM Plex Mono", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: clamp(16px, 2.6vh, 24px);
+  padding: 10px 26px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background: var(--amber);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+/* ---- penalty flash ------------------------------------------------------- */
+#penalty-flash {
+  position: fixed;
+  top: calc(var(--hud-h) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 28;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(255, 122, 107, 0.85);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#penalty-flash.is-on {
+  opacity: 1;
+}
+
+/* ---- touch control zones (R5: steer left, pedals right) ------------------ */
+.control-zone {
+  position: fixed;
+  bottom: calc(var(--pad-inset) + var(--safe-b));
+  height: var(--pedal-h);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--pad);
+  color: var(--frost-dim);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control-zone > * {
+  pointer-events: none; /* the zone itself must be the hit target */
+}
+
+.control-zone.is-on {
+  background: var(--pad-on);
+  border-color: var(--amber);
+}
+
+#steer-zone {
+  left: calc(var(--pad-inset) + var(--safe-l));
+  width: var(--steer-w);
+  height: var(--steer-h);
+  font-size: clamp(18px, 4vh, 34px);
+}
+
+#brake-zone {
+  right: calc(var(--pedal-w) + var(--gap) + var(--pad-inset) + var(--safe-r));
+  width: var(--pedal-w);
+  font-size: clamp(16px, 3.4vh, 28px);
+}
+
+#throttle-zone {
+  right: calc(var(--pad-inset) + var(--safe-r));
+  width: var(--pedal-w);
+  font-size: clamp(16px, 3.4vh, 28px);
+}
+
+#throttle-zone.is-on {
+  background: rgba(126, 224, 138, 0.3);
+  border-color: var(--gas);
+}
+
+#brake-zone.is-on {
+  background: rgba(255, 122, 107, 0.3);
+  border-color: var(--brake);
+}
+
+.zone-glyph {
+  line-height: 1;
+  letter-spacing: 0.2em;
+}
+
+.zone-label {
+  font-size: clamp(9px, 1.4vh, 12px);
+  letter-spacing: 0.22em;
+}
+
+/* ---- calibration layer (T013 shows it) ---------------------------------- */
+#calibration-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+}
+
+#calibration-layer[hidden] {
+  display: none;
+}
+
+/* Setup mode (T013): the layer becomes the hit target so a tap places the
+   toy, and it swallows the touch before the pads underneath can see it. */
+#calibration-layer.is-setup {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+  background: rgba(7, 10, 20, 0.35);
+}
+
+#calibration-area {
+  position: absolute;
+  inset: 12% 8%;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+#calibration-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(44px, 8vmin, 76px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#calibration-mark.is-on {
+  opacity: 1;
+}
+
+/* ---- overlays ------------------------------------------------------------
+   Above the pads in paint order, but transparent to pointer events: only the
+   controls inside a panel answer taps, so a thumb zone still hit-tests at its
+   own centre while the ready/pause/results card is up. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--hud-h) + 10px) 16px 16px;
+  background: rgba(7, 10, 20, 0.62);
+  pointer-events: none;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+/* Stage preview (R3): the supplied opening artwork, cover-fitted to the whole
+   ready overlay. It sits behind the panel (earlier in DOM order, and the panel
+   paints its own opaque card), never at its natural size, and is click-through
+   so the thumb pads and #btn-start keep hit-testing exactly as T002 asserts.
+   Relative URL in the markup, so nested paths keep working (R26). */
+#ready-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the artwork is the backdrop, so the overlay's own wash dims it a little and
+   keeps the card legible; the panel is opaque regardless */
+#overlay-ready {
+  background: rgba(7, 10, 20, 0.34);
+}
+
+.overlay-panel {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  max-width: min(420px, 46vw);
+  max-height: 38vh;
+  overflow: hidden;
+  padding: clamp(10px, 2vh, 20px) clamp(14px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--ink-2), var(--ink));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.overlay-panel h1 {
+  margin: 0 0 4px;
+  font-family: "Barlow Condensed", "IBM Plex Mono", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(22px, 5vh, 40px);
+  line-height: 1.05;
+  color: var(--amber);
+  letter-spacing: 0.02em;
+}
+
+.overlay-sub,
+.overlay-hint {
+  margin: 4px 0;
+  color: var(--frost-dim);
+  font-size: clamp(10px, 1.6vh, 13px);
+  letter-spacing: 0.06em;
+}
+
+.overlay-medal {
+  margin: 6px 0 0;
+  font-family: "Barlow Condensed", "IBM Plex Mono", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(16px, 3vh, 26px);
+  color: var(--frost);
+}
+
+.overlay-time {
+  margin: 2px 0 6px;
+  font-size: clamp(18px, 4vh, 30px);
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+
+/* the personal-best line of the results card (R23, T017): brighter when this
+   run is the record it just set */
+.results-pb {
+  letter-spacing: 0.1em;
+}
+
+.results-pb.is-record {
+  color: var(--amber);
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* the panel itself is click-through; its controls are not */
+.overlay-panel button {
+  pointer-events: auto;
+}
+
+#btn-start {
+  margin-top: 6px;
+}
+
+/* ---- portrait: ask for landscape, keep everything reachable -------------- */
+@media (orientation: portrait) {
+  #hud {
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
+
+/* the compact landscape phone size has no room for the best readout */
+@media (max-width: 900px) {
+  .hud-item--best {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #penalty-flash {
+    transition: none;
+  }
+}

@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 6 December 2026</span><span>98 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 6 December 2026</span><span>99 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,16 +50,34 @@
         <h1 class="display sheet__title">Pocket Roads</h1>
         <p class="lede">Build a tablet rally game in which a physical toy car stays still while the road moves beneath it. GPT-6.2 Astra built the frontier version and generated its art locally. Qwen 3.8 Flash Next, Qwen 3.8 27B pi-adapted, Hy4-Flash and DeepSeek-V4.1-Flash (at 1.75 and 2.7 bpw) under Tenaz, and Mistral Large 4 in Mistral Vibe, each built their own version from the same supplied runtime assets.</p>
         <div class="actions">
-          <a href="#runs">Compare 7 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 8 attempts <span aria-hidden="true">&darr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">7 recorded attempts</p>
+          <p class="label">8 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx-gameplay.jpg" width="1180" height="820" loading="lazy" decoding="async" alt="Pocket Roads Qwen 3.8 Flash Next STQ 2.75 bpw build: the grey coupe at 51.4 km/h in chase view on a road with a mottled green and purple surface, spruces against a flat dark-blue band on the right where the sky dome is unmapped and a purple and pink mountain photo on the left, the speed, time, distance and checkpoint HUD with a +2.0 s penalty, the Toy, Car, SET, SND and RST buttons, and the steer, brake and gas touch pads.">
+              <figcaption>Qwen 3.8 Flash Next STQ 2.75 bpw build, car mode 12 s into a drive with a short left steer, headless Chrome with the Mac&#x27;s GPU.</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">3–6 December 2026 (UTC), paused about 51 h</p>
+              <h3>Qwen 3.8 Flash Next (STQ 2.75 bpw)</h3>
+              <p class="note">Sushi 1.9.0, vision, no loop, thinking medium, 32,768-token output limit · fx 0.0.18 + Tenaz main ed1c7ba</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session partial</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">COMPLETE_WITH_GAPS in 16 h 17 min of active time, with three visual tasks left open: the road texture, the sky dome and the chase-camera check. The operator ranks the earlier Flash Next build (Sushi 1.6.0) higher, for its more coherent world and assets.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/">Play the build <span aria-hidden="true">&#8599;</span></a>
+              <a class="action--quiet" href="../../runs/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
           <article class="compare__item">
             <figure class="capture capture--inline">
               <img src="../../assets/screenshots/pocket-roads-deepseek-v41-flash-27bpw-sushi-v181-tenaz-fx-gameplay.jpg" width="1180" height="820" loading="lazy" decoding="async" alt="Pocket Roads DeepSeek-V4.1-Flash 2.7 bpw build: the textured coupe at 136 km/h on a grained dark road between two white edge lines, curving left past spruces and a small chalet, flat dark mountain shapes in front of a purple and pink dusk sky photo, the speed, time, distance and checkpoint HUD, the Sound, Virtual and Setup buttons, and the steering pads and pedals in the corners.">
@@ -144,7 +162,7 @@
               <p class="note">Sushi 1.6.0 · Tenaz v0.8.0 runner code (build 64ae2d7) · fx 0.0.17</p>
             </header>
             <div class="record-tag"><span class="mark">Session partial</span> <span class="mark">Local run</span></div>
-            <p class="compare__summary">Playable build. Tenaz ended COMPLETE_WITH_GAPS: off-road terrain looks flat in two views, and the chalets are hard to read at dusk.</p>
+            <p class="compare__summary">Playable build. Tenaz ended COMPLETE_WITH_GAPS: off-road terrain looks flat in two views, and the chalets are hard to read at dusk. The operator ranks it above the later STQ 2.75 bpw build on Sushi 1.9.0.</p>
             <div class="actions compare__actions">
               <a href="../../demos/pocket-roads-sushi-v160-tenaz-fx/">Play the build <span aria-hidden="true">&#8599;</span></a>
               <a class="action--quiet" href="../../runs/pocket-roads-sushi-v160-tenaz-fx/">Run sheet <span aria-hidden="true">&rarr;</span></a>
@@ -192,7 +210,7 @@
 
       <details class="disclosure">
         <summary>Task requirements &amp; full brief</summary>
-        <div class="disclosure__body"><p>The attempts had different briefs and execution scopes. Astra used one Codex task and generated assets during that task. Tenaz received those exact assets and a revised brief, then planned, implemented and reviewed the game across separate fx sessions. Mistral Large 4 received the same assets and revised brief as Tenaz, in one Mistral Vibe session. Qwen 3.8 27B pi-adapted received them too, under Tenaz with Pi, and Hy4-Flash and DeepSeek-V4.1-Flash (twice, at 1.75 and 2.7 bpw) under Tenaz with fx. The run sheets define each measurement. Physical iPad use remains unverified.</p><ul>            <li>Build a static 3D time trial through an alpine pass, with obstacles, split steering and pedal controls, and checkpoint timing.</li>
+        <div class="disclosure__body"><p>The attempts had different briefs and execution scopes. Astra used one Codex task and generated assets during that task. Tenaz received those exact assets and a revised brief, then planned, implemented and reviewed the game across separate fx sessions. Mistral Large 4 received the same assets and revised brief as Tenaz, in one Mistral Vibe session. Qwen 3.8 27B pi-adapted received them too, under Tenaz with Pi, and Hy4-Flash DeepSeek-V4.1-Flash (twice, at 1.75 and 2.7 bpw) and Qwen 3.8 Flash Next again (STQ 2.75 bpw on Sushi 1.9.0) under Tenaz with fx. The run sheets define each measurement. Physical iPad use remains unverified.</p><ul>            <li>Build a static 3D time trial through an alpine pass, with obstacles, split steering and pedal controls, and checkpoint timing.</li>
             <li>Calibrate a stationary toy car to a point on the tablet screen, or drive the textured digital coupe in chase view.</li>
             <li>Provide collision penalties, sound, pause, replay and persistent calibration. Check the game in a browser and report the devices tested.</li></ul></div>
       </details>

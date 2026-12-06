@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · macrostructure: Long Document · theme: Grid (amended) / ultramarine · design-system: design.md · designed-as-app -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pocket Roads · Sushi 1.9.0: configuration, result, recorded checks and measurements.">
+    <title>Pocket Roads · Sushi 1.9.0 run sheet · Local Model Benchmarks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/tokens.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <!-- Site metadata:start -->
+    <link rel="canonical" href="https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/">
+    <meta name="author" content="@aartiles24">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Local Model Benchmarks">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/">
+    <meta property="og:title" content="Pocket Roads · Sushi 1.9.0 run sheet · Local Model Benchmarks">
+    <meta property="og:description" content="Pocket Roads · Sushi 1.9.0: configuration, result, recorded checks and measurements.">
+    <meta property="og:image" content="https://aartiles.github.io/local-model-benchmarks-site/assets/social/local-model-benchmarks-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Local Model Benchmarks: Apple M5 Pro, 64 GB. Agentic coding tests, playable builds and recorded measurements. By @aartiles24.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@aartiles24">
+    <meta name="twitter:creator" content="@aartiles24">
+    <meta name="twitter:title" content="Pocket Roads · Sushi 1.9.0 run sheet · Local Model Benchmarks">
+    <meta name="twitter:description" content="Pocket Roads · Sushi 1.9.0: configuration, result, recorded checks and measurements.">
+    <meta name="twitter:image" content="https://aartiles.github.io/local-model-benchmarks-site/assets/social/local-model-benchmarks-card.jpg">
+    <meta name="twitter:image:alt" content="Local Model Benchmarks: Apple M5 Pro, 64 GB. Agentic coding tests, playable builds and recorded measurements. By @aartiles24.">
+    <!-- Site metadata:end -->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="masthead">
+        <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
+        <nav aria-label="Main"><a href="../../runs/" aria-current="page">Runs</a><a href="../../challenges/">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
+      </header>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 6 December 2026</span><span>99 recorded runs</span></p>
+    </div>
+    <main class="shell" id="main" tabindex="-1">
+      <article class="sheet">
+        <div class="run-intro">
+          <header class="sheet__head">
+            <p class="label">6 December 2026 · 3D browser rally game</p>
+            <h1 class="display sheet__title" id="page-title">Pocket Roads · Sushi 1.9.0</h1>
+            <div class="record-tag"><span class="mark">Session partial</span> <span class="mark">Local run</span></div>
+            <p class="lede">Tenaz ended COMPLETE_WITH_GAPS after 16 h 17 min of active time in two parts, 91 sessions and 31 tasks done. The operator paused the run for about 51 h after T017 to free the Mac for another model, then resumed it. The second final review left three tasks open: T026 (the road reads as green and purple noise, not asphalt), T027 (the sky dome leaves a flat band and a brown smear at some pitches) and T028 (the chase-camera check captures the ready-screen artwork, not a 3D frame). The operator&#x27;s verdict after playing: the earlier Qwen 3.8 Flash Next build (EXL3 2.6 bpw on Sushi 1.6.0, 17 to 19 November) is the better game, with a more coherent world and assets.</p>
+            <div class="actions"><a href="../../demos/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/">Play build <span aria-hidden="true">↗</span></a><a href="../../challenges/pocket-roads/">Compare attempts <span aria-hidden="true">→</span></a><a class="action--quiet" href="#inference">Measurements <span aria-hidden="true">↓</span></a></div>
+          </header>
+        <figure class="capture capture--wide">
+          <img src="../../assets/screenshots/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx-gameplay.jpg" width="1180" height="820" fetchpriority="high" decoding="async" alt="Pocket Roads Qwen 3.8 Flash Next STQ 2.75 bpw build: the grey coupe at 51.4 km/h in chase view on a road with a mottled green and purple surface, spruces against a flat dark-blue band on the right where the sky dome is unmapped and a purple and pink mountain photo on the left, the speed, time, distance and checkpoint HUD with a +2.0 s penalty, the Toy, Car, SET, SND and RST buttons, and the steer, brake and gas touch pads.">
+          <figcaption>Qwen 3.8 Flash Next STQ 2.75 bpw build, car mode 12 s into a drive with a short left steer, headless Chrome with the Mac&#x27;s GPU.</figcaption>
+        </figure>
+        </div>
+        <div class="sheet-body">
+          <section class="checks" id="verification" aria-labelledby="checks-title">
+            <h2 class="h-section" id="checks-title">What was checked</h2>
+            <ul><li>Runner final state COMPLETE_WITH_GAPS on 6 December 17:01:34.904 UTC: 31 task cards done and T026 to T028 to do. The three bootstrap steps passed on their first attempts; the spec has 31 requirements, 3 of them manual (R27, R28, R31). Task reviews returned CHANGES three times (T007, T018 and T023, each done on its second attempt). T006 was blocked once by a verify conflict with the T002 layout check, then done after a replan added T002c. Seven replans added T006b, T014b, T002c and T020b. Final review 1 returned CHANGES and added T024 and T025; both were done. Final review 2 returned CHANGES and added T026 to T028, which Tenaz&#x27;s two-cycle limit left open.</li>
+<li>Configuration: Qwen 3.8 Flash Next STQ 2.75 bpw on Sushi 1.9.0 without the looped decoder, Tenaz 0.9.0 built from main ed1c7ba, fx 0.0.18, thinking medium, temperature unset (the server applied 0), maxOutputTokens 32,768, Tenaz context window 131,072, vision on, sandbox on, Tenaz defaults otherwise (turnBudget 40, turn stop at 1.5 times, contextBudget 0.65). Brief, seed, init and launch scripts as the DeepSeek-V4.1-Flash Tenaz runs, checked by hash; only the model and maxOutputTokens differ.</li>
+<li>Operator pause: after T017 was done on 4 December 08:43:31 UTC, the operator sent Ctrl-C; Tenaz paused and aborted session 061 (T018) after one turn, before any engine request. Sushi was stopped and its prefix cache deleted. On 6 December 11:36:23 UTC the run resumed with the same Tenaz, fx and Sushi 1.9.0 binaries and flags; session 062 continued T018. Active time excludes the pause.</li>
+<li>Runner events: 11 sessions ended early: 10 at the turn budget (9 builder sessions, each continued by a fresh session, and reviewer 033) and session 061 at the pause. No compactions, no provider errors and no image refusals. No reply exceeded 16,384 tokens (largest 13,853). Sushi&#x27;s 8,192-token reasoning budget closed the thought in 7 replies. 80 of 3,718 tool calls (2.2%) ended in an error.</li>
+<li>Operator rerun of `verify --all` on a clean clone of the final commit ed80e77, in headless Chrome: the first run passed 45 of 46, with T000.smoke failing because the git-ignored artifacts/ folder does not exist until later checks create it; the second run passed 46 of 46. The final reviewer&#x27;s own verify had passed. Model-written checks, not an independent acceptance suite.</li>
+<li>Played by the operator in a browser: verdict as in the summary. Claude served the archived build from the local site server and drove it in headless Chrome with the Mac&#x27;s GPU (ANGLE Metal, Apple M5 Pro) at 1180x820: after 7 s of throttle and a 0.6 s left steer, the coupe was at 51.4 km/h in car mode with a +2.0 s penalty shown, and the HUD counting time, distance and checkpoints. No console messages or exceptions. The frame shows the mottled green and purple road surface and the flat sky band that T026 and T027 describe. Not a full race; sound, physical mode and touch on a tablet were not checked.</li>
+<li>Vision: 124 read_file calls returned an image (screenshots of the game and the supplied art) in 47 of the 91 sessions.</li>
+<li>Engine metrics: the two Sushi 1.9.0 processes served only this run. Their 3,056 summaries are 6 preflight requests from tenaz doctor and tenaz init in the first log, and 3,050 run requests: 1,987 in part 1 and 1,063 in part 2. All 3,050 proxy records that reached the engine match the Sushi summaries one to one and in order by (prompt total, output, cached); matching from the start and from the end gives the same assignment. The proxy&#x27;s one other record is the aborted session 061, which reached no engine. Every request was logged with temp=0.00, top_p=0.95, top_k=20, thinking=true and max_tokens=32768.</li>
+<li>Memory: Tenaz&#x27;s 2,123 host samples cover both parts. Sushi held up to 53 GiB. Pressure was normal in 2,075 samples and at warning in 48 between 3 December 22:11 and 6 December 16:23 UTC; 47.0 GiB were swapped in. An operator sampler every 30 s recorded a peak of 56.55 GiB wired.</li>
+<li>Public artifact: the runtime files of the final commit ed80e77 (index.html, styles, src, assets, vendor; the 16 seed files unchanged) and a virtual-mode frame at 1180x820 from Claude&#x27;s drive. The project, raw logs, journal and sessions stay in the ignored local archive.</li></ul>
+            <div class="limits"><h3>Limits of this evidence</h3><p>Completion is the runner outcome. The earlier Qwen 3.8 Flash Next Pocket Roads run (EXL3 2.6 bpw pack, Sushi 1.6.0, Tenaz 0.7.0 and fx 0.0.17, 16,384-token output limit) repeated with the STQ 2.75 bpw pack on Sushi 1.9.0, the current Tenaz and fx, and a 32,768-token output limit, on the same brief and seed. Against that run: 0.53 times the time (16 h 17 min active against 30 h 47 min), 0.69 times the requests, 0.66 times the output tokens, a higher decode rate (54.0 against 46.6 tok/s, output-weighted), a lower median TTFT (1.1 against 1.63 s), 11 sessions ended early against 26, and three tasks left open against two. The operator paused the run once for about 51 h. The operator&#x27;s verdict after playing: the earlier Qwen 3.8 Flash Next build (EXL3 2.6 bpw on Sushi 1.6.0, 17 to 19 November) is the better game, with a more coherent world and assets.</p></div>
+          </section>
+          <section class="band">
+            <section class="spec-group" id="configuration">
+              <h2>Configuration</h2>
+              <p class="note">The model, serving engine and agent used for this execution.</p>
+              <table class="spec">
+                <caption class="sr-only">Recorded configuration and setup details</caption>
+                <thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Detail</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Model · primary</th><td class="spec__value">Qwen 3.8 Flash Next · primary · reasoning Tenaz thinking medium; Tenaz&#x27;s proxy recorded reasoning_effort medium on all 3,050 requests and Sushi logged thinking on for each. Sushi enforced its 8,192-token reasoning budget in-stream and closed the thought in 7 replies.</td><td class="spec__def">Sushi STQ 2.75 bpw pack (STQ experts up to 4 bpw, 6-bit STQ trunk) with the MTP head; the pack&#x27;s looped-decoder adapter was not used (--no-loop)</td></tr>
+                <tr><th scope="row">Checkpoint · primary</th><td class="spec__value">Qwen3.8-Flash-Next-Sushi-STQ-2.75bpw</td><td class="spec__def">primary model artifact</td></tr>
+                <tr><th scope="row">Runtime</th><td class="spec__value">Sushi 1.9.0 · MLX 0.32.3 · Two OpenAI-compatible Sushi 1.9.0 server processes (sushi --serve), one for each part of the run, with the same flags: --ctx-size 131072, --kv-quant 8, --mtp, --mtp-head-kv-quant, --vision, --no-loop, --prefill-chunk-max 512, --prefix-cache-mem 1GB, --prefix-cache-disk 20GB, --max-tokens 32768, --temp 0, --metrics. Sushi&#x27;s memory preflight ran; sushi memory-bill with vision on gave FITS with 7.89 GiB of headroom (50.20 of 58.09 GiB) before part 1 and 7.82 GiB before part 2. The second process ran the 1.9.0 binary kept after the main install was updated to 1.9.2, and started with an empty prefix cache. Every request was logged with max_tokens=32768, temp=0.00, top_p=0.95, top_k=20 and thinking=true. KV cache 8-bit; MTP drafts from the model&#x27;s MTP head; the vision tower is requantized at load from bf16 to 8-bit; one request at a time. The machine&#x27;s GPU wired limit was raised to 60,000 MB (iogpu.wired_limit_mb) with vm.user_wire_limit at 62,914,560,000 bytes. Tenaz used it as a load-api engine through its proxy, with a 131,072-token context window. mode</td><td class="spec__def">inference engine and exact build</td></tr>
+                <tr><th scope="row">Harness</th><td class="spec__value">fx over ACP driven by Tenaz 0.9.0 (main ed1c7ba) 0.0.18</td><td class="spec__def">the agent or client that drove the run</td></tr>
+                <tr><th scope="row">Runner</th><td class="spec__value">Tenaz 0.1.0</td><td class="spec__def">open-source runner, <a href="https://github.com/aartiles/tenaz">github.com/aartiles/tenaz</a> · <a href="../../method/#runner-title">how the runner evolved</a></td></tr>
+                <tr><th scope="row">Hardware</th><td class="spec__value">Apple MacBook Pro · 64 GB unified memory</td><td class="spec__def">hardware recorded for this execution</td></tr>
+                <tr><th scope="row">Workload</th><td class="spec__value">Pocket Roads · revision 1</td><td class="spec__def">Fresh implementation from the revised brief with the frontier build&#x27;s runtime assets and Three.js supplied before launch: the same brief (checked by hash) and the same 16 seed files as the earlier local Tenaz runs. The local model wrote the specification, task plan, checks and game. Asset generation is outside the run. prompt_tokens counts every request&#x27;s full prompt, cached or not.</td></tr>
+                <tr><th scope="row">Context window</th><td class="spec__value">131,072 tokens</td><td class="spec__def">maximum context configured for the serving runtime</td></tr>
+                <tr><th scope="row">Repetitions</th><td class="spec__value">1</td><td class="spec__def">executions recorded for this workload; one means an indicative result, not an estimate</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </section>
+          <section class="band">
+            <section class="spec-group" id="inference">
+              <h2>Inference measurements</h2>
+              <p class="note">Engine-side rates for this run. Each figure states its own statistic; figures from different runs are not interchangeable.</p>
+              <table class="spec">
+                <caption class="sr-only">Inference measurements: recorded value and measurement definition</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Definition</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">TTFT · median</th><td class="spec__value">1.1 s</td><td class="spec__def">Median engine-reported TTFT across matched responses, from Sushi&#x27;s per-request metrics as Tenaz&#x27;s proxy recorded them. · n=3050 · Mean 3.325 s, 90th percentile 6.554 s. Includes the run&#x27;s cache mix; not a prefill rate.</td></tr>
+                <tr><th scope="row">Prefill · median</th><td class="spec__value">426.25 tok/s</td><td class="spec__def">Median of Sushi&#x27;s per-request prefill rate across matched responses, as Sushi reports it over each request&#x27;s uncached tokens. · n=3050 · Fresh input tokens divided by Sushi&#x27;s summed prefill time: 594.1 tok/s. Median over the 30 requests with no cached input and at least 2,000 prompt tokens: 696.2 tok/s.</td></tr>
+                <tr><th scope="row">Decode · per-request median</th><td class="spec__value">58.9 tok/s</td><td class="spec__def">Median of Sushi&#x27;s per-request decode rate across matched responses. · n=3050 · Range 33.9 to 114.8.</td></tr>
+                <tr><th scope="row">Decode · output-weighted</th><td class="spec__value">54.024 tok/s</td><td class="spec__def">Total output tokens divided by the sum of each request&#x27;s output tokens over its decode rate. · n=3050</td></tr>
+                <tr><th scope="row">Draft acceptance</th><td class="spec__value">62.1614 %</td><td class="spec__def">Accepted MTP draft tokens divided by drafted tokens, from the Sushi spec-stats line of each matched request. · n=3050 · 1,265,001 accepted of 2,035,025 drafted.</td></tr>
+                <tr><th scope="row">Host wired memory · median</th><td class="spec__value">52.26 GiB</td><td class="spec__def">Median host wired memory across Tenaz&#x27;s host samples over both parts of the run. · n=2123 · Maximum 56.91 GiB in Tenaz&#x27;s samples; an operator sampler every 30 s (2,123 samples over both parts, vm_stat) recorded 56.55 GiB. Host-wide, includes every process.</td></tr>
+                <tr><th scope="row">Server process memory · peak</th><td class="spec__value">53 GiB</td><td class="spec__def">Largest Sushi process memory in Tenaz&#x27;s host samples. · n=2123 · 49.0 GiB at the first sample.</td></tr>
+                <tr><th scope="row">Swapped in during the run</th><td class="spec__value">46.978 GiB</td><td class="spec__def">Sum of swap-in deltas across Tenaz&#x27;s host memory samples; host-wide swap I/O, not resident memory. · n=2123 · Memory pressure normal in 2,075 samples and at warning in 48. Swap in use reached 7.87 GiB.</td></tr>
+                <tr><th scope="row">Swapped out during the run</th><td class="spec__value">53.371 GiB</td><td class="spec__def">Sum of swap-out deltas across Tenaz&#x27;s host memory samples. · n=2123</td></tr>
+                <tr><th scope="row">Free memory · sampled minimum</th><td class="spec__value">0.04 GiB</td><td class="spec__def">Lowest free memory in Tenaz&#x27;s host samples. · n=2123</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="spec-group" id="session">
+              <h2>Agent session counters</h2>
+              <p class="note">Agent-wide usage totals. These include reasoning, tool calls and waiting, and are not model decode speed.</p>
+              <table class="spec">
+                <caption class="sr-only">Agent session counters: recorded value and measurement definition</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Definition</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Run elapsed</th><td class="spec__value">977.3 min</td><td class="spec__def">Active time: session 001 start after the preflight (3 December 21:52:04.534 UTC) to the operator pause (4 December 08:44:11.064 UTC), plus the resume (6 December 11:36:23.965 UTC) to COMPLETE_WITH_GAPS (6 December 17:01:34.904 UTC); includes tools, checks and retries, excludes the pause. · n=1 · 16 h 17 min 17 s (10 h 52 min 6 s plus 5 h 25 min 10 s); the pause lasted about 50 h 52 min.</td></tr>
+                <tr><th scope="row">Agent sessions</th><td class="spec__value">91 sessions</td><td class="spec__def">All harness sessions: 3 bootstrap, 45 builder, 34 reviewer, 7 replan and 2 final reviewer. · n=1</td></tr>
+                <tr><th scope="row">Sessions ended early</th><td class="spec__value">11 sessions</td><td class="spec__def">Sessions with ok=false. · n=91 · 10 at the turn budget (9 builders continued by a fresh session, reviewer 033) and session 061, aborted by the operator pause.</td></tr>
+                <tr><th scope="row">Operator interventions</th><td class="spec__value">1 actions</td><td class="spec__def">Operator pauses and resumes after the first session started. · n=1 · One pause after T017 (Ctrl-C) and one resume with the same binaries and flags; no configuration changes or edits.</td></tr>
+                <tr><th scope="row">Model responses</th><td class="spec__value">3,050 responses</td><td class="spec__def">Proxy request records that reached the engine; none ended in an error. · n=1 · One more proxy record, session 061 aborted at the pause, reached no engine.</td></tr>
+                <tr><th scope="row">Matched model requests</th><td class="spec__value">3,050 requests</td><td class="spec__def">Proxy responses matched one to one, in order and uniquely to Sushi summaries by total prompt, output and cached-token triple, across both Sushi process logs. · n=1 · The 6 earlier summaries of the first process (doctor and init preflights) are unassigned and excluded.</td></tr>
+                <tr><th scope="row">Tool calls</th><td class="spec__value">3,718 calls</td><td class="spec__def">fx tool calls across all 91 sessions&#x27; RPC logs (equal to the journal&#x27;s sum). · n=91</td></tr>
+                <tr><th scope="row">Tool errors</th><td class="spec__value">80 errors</td><td class="spec__def">fx tool calls that ended with is_error, counted in the sessions&#x27; RPC logs. · n=3718 · Not a count of malformed tool calls.</td></tr>
+                <tr><th scope="row">Image tool calls</th><td class="spec__value">124 calls</td><td class="spec__def">read_file calls that returned an image (screenshots of the game and the supplied art). · n=3718 · In 47 of the 91 sessions.</td></tr>
+                <tr><th scope="row">Context compactions</th><td class="spec__value">0 compactions</td><td class="spec__def">Compaction count across all session records. · n=91</td></tr>
+                <tr><th scope="row">Replies cut at the output limit</th><td class="spec__value">0 requests</td><td class="spec__def">Replies that stopped at the 32,768-token output limit. · n=3050 · The largest reply had 13,853 tokens. Sushi&#x27;s 8,192-token reasoning budget closed the thought in 7 replies, which then continued.</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="spec-group" id="context">
+              <h2>Context and token counters</h2>
+              <p class="note">Token totals as reported by the harness or engine. Cached and cumulative figures are not additive with fresh input.</p>
+              <table class="spec">
+                <caption class="sr-only">Context and token counters: recorded value and measurement definition</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Definition</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Maximum prompt context</th><td class="spec__value">89,193 tokens</td><td class="spec__def">Maximum prompt input across matched responses; not the configured server window. · n=3050</td></tr>
+                <tr><th scope="row">Cumulative input</th><td class="spec__value">128,156,116 tokens</td><td class="spec__def">Sum of total prompt tokens across matched responses, including repeatedly reused context; not unique input. · n=3050</td></tr>
+                <tr><th scope="row">Cached input</th><td class="spec__value">122,611,915 tokens</td><td class="spec__def">Sum of prompt tokens Sushi reused from its prefix cache for matched responses. · n=3050</td></tr>
+                <tr><th scope="row">Fresh input</th><td class="spec__value">5,544,201 tokens</td><td class="spec__def">Total prompt input minus cached input for matched responses. · n=3050</td></tr>
+                <tr><th scope="row">Output tokens</th><td class="spec__value">2,267,762 tokens</td><td class="spec__def">Sum of output tokens across matched responses, reasoning included. · n=3050</td></tr>
+                <tr><th scope="row">of which reasoning output</th><td class="spec__value">1,334,894 tokens</td><td class="spec__def">Reasoning tokens reported by the proxy, part of the output tokens. · n=3050</td></tr>
+                <tr><th scope="row">Prompt-cache token share</th><td class="spec__value">95.6739 %</td><td class="spec__def">Cached prompt tokens divided by total prompt tokens, weighted by tokens across matched responses. · n=3050</td></tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="spec-group" id="checks">
+              <h2>Recorded check counters</h2>
+              <p class="note">Counts from the checks recorded with this run.</p>
+              <table class="spec">
+                <caption class="sr-only">Recorded check counters: recorded value and measurement definition</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Definition</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Tasks completed</th><td class="spec__value">31 tasks</td><td class="spec__def">Final task cards marked done. · n=34</td></tr>
+                <tr><th scope="row">Tasks still pending</th><td class="spec__value">3 tasks</td><td class="spec__def">Todo cards in the final backlog (T026 to T028, added by the second final review). · n=34</td></tr>
+                <tr><th scope="row">Reviews returning changes</th><td class="spec__value">5 reviews</td><td class="spec__def">Task review verdicts returning CHANGES (T007, T018 and T023 once each), plus both final reviews returning CHANGES. · n=36</td></tr>
+                <tr><th scope="row">Project checks passing</th><td class="spec__value">46 checks</td><td class="spec__def">Checks passing in `verify --all`, rerun by the operator on a clean clone of the final commit in headless Chrome. · n=46 · Model-written checks, not an independent acceptance suite. The first rerun failed T000.smoke (artifacts/ folder missing in a fresh clone); the second passed all 46.</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </section>
+          <details class="disclosure"><summary>Request records &amp; provenance</summary><div class="disclosure__body"><p>3,050 numeric request records in proxy order, each matched one to one to a Sushi summary by total prompt, output and cached tokens across the two Sushi process logs. Prefill and decode rates and the MTP spec-stats (mtp_* fields: attempts, accepts, drafted and per_draft_pct) come from Sushi&#x27;s log; TTFT from Sushi&#x27;s per-request metrics as Tenaz&#x27;s proxy recorded them. Preflight summaries are excluded. No prompts, tool results, session identifiers or local paths are included.</p></div></details>
+          <section class="band band--quiet">
+            <p class="run-id">Run ID: 2026-12-06-qwen38-flash-next-sushi-v190-stq275-tenaz-main-ed1c7ba-fx-pocket-roads</p>
+            <p class="note">One execution, with checks transcribed from the retained record. A completed session is not a quality score. <a href="../../method/">Measurement method</a> · <a href="../../runs/">All runs</a></p>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="shell colophon">
+      <p class="colophon__mark">Local Model Benchmarks</p>
+      <p class="colophon__tag">Agentic runs, playable results and recorded measurements. Evidence for choosing a local setup, with the limits kept visible.</p>
+      <p class="colophon__tag">Tests and archive by <a href="https://x.com/aartiles24" rel="me">@aartiles24 on Twitter</a>.</p>
+      <p class="colophon__tag">The long-horizon runs are driven by <a href="https://github.com/aartiles/tenaz">Tenaz</a>, an open-source runner that takes a local model through a goal for hours, session by session, until its checks pass.</p>
+      <nav class="colophon__links" aria-label="Footer"><a href="../../runs/">Runs</a><a href="../../challenges/">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a></nav>
+    </footer>
+  </body>
+</html>
