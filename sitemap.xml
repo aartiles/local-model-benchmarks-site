@@ -223,6 +223,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/raycaster-shooter-inkling-2-mini-mlx-serve-v26114pre1-tenaz-main-pi/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/raycaster-shooter-inkling-2-mini-splash-v172-tenaz-main-pi-thinking-high/</loc>
   </url>
   <url>
@@ -566,6 +569,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/raycaster-shooter-inkling-2-mini-mlx-serve-v26114pre1-tenaz-main-pi/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/raycaster-shooter-inkling-2-mini-splash-v172-tenaz-main-pi-thinking-high/</loc>

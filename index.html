@@ -43,7 +43,7 @@
         <a class="wordmark" href="./"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="./runs/">Runs</a><a href="./challenges/">Challenges</a><a href="./demos/">Builds</a><a href="./prompts/">Prompts</a><a href="./method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>101 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>102 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <section class="intro" aria-labelledby="home-title">
@@ -51,15 +51,15 @@
           <h1 class="display" id="home-title">Local models, tested beyond tokens.</h1>
           <p>Hands-on experiments on an Apple M5 Pro with 64 GB of memory. See what local models build, which checks pass, and how the model and runtime perform during the work.</p>
           <p class="note">Most tasks use one prompt, without manual fixes. Exceptions are recorded on the run sheet; cloud baselines are labelled separately.</p>
-          <div class="actions"><a href="./challenges/">Explore the tasks →</a><a class="action--quiet" href="./runs/">All 101 runs →</a></div>
+          <div class="actions"><a href="./challenges/">Explore the tasks →</a><a class="action--quiet" href="./runs/">All 102 runs →</a></div>
         </div>
         <div class="intro__artifact">
-          <figure class="capture capture--inline"><a href="./challenges/raycaster-shooter/" aria-label="Raycaster Shooter · Qwen 3.8 27B pi-adapted + Splash 1.7.0 + Tenaz main + Pi, run 2 · spawn view of the archived build at 1280×720"><img src="./assets/screenshots/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2-gameplay.jpg" width="1280" height="720" fetchpriority="high" decoding="async" alt="First-person spawn view: brick walls, a closed panelled wooden door ahead, a barrel partly hidden behind the right wall edge, a tiled floor and ceiling, the gun, a small minimap, the health and ammo bars and a strip of four coloured control bars"></a></figure>
-          <p class="label">Latest run · 19 November 2026</p>
-          <h2><a href="./runs/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2/">Raycaster Shooter</a></h2>
-          <p class="catalogue__meta">Qwen 3.8 27B pi-adapted · Splash 1.7.0 · Pi coding agent over RPC driven by Tenaz main 2f1b04c (0.8.0 plus the recovery fixes for a deleted .tenaz/private)</p>
-          <p>Tenaz ended in COMPLETE after 2 h 3 min, 34 sessions and 13 tasks, with no failed session and no operator action; the first final review accepted. Played by Claude in headless Chromium: the spawn view is the one the brief asks for, the door opens, enemies chase and fall to three hits, but the controls hint is four unlabelled colour bars, health and ammo are bars without numbers, and enemies never attack.</p>
-          <div class="actions"><a href="./demos/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2/">Play build ↗</a><a class="action--quiet" href="./challenges/raycaster-shooter/">Compare attempts →</a></div>
+          <figure class="capture capture--inline"><a href="./challenges/raycaster-shooter/" aria-label="Raycaster Shooter · Inkling 2 Mini pi-adapted Q8_0 + Splash 1.8.0 + Tenaz main + Pi, builder thinking off, other roles high · spawn view facing the closed door · headless capture of the published build at 960×600"><img src="./assets/screenshots/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high-gameplay.jpg" width="960" height="600" fetchpriority="high" decoding="async" alt="First-person spawn view: a shut wooden plank door straight ahead in a purple brick wall, a pale stone pillar in front of it to the left, an orange barrel with grey bands at the right beside a red brick wall, a speckled floor and a pale ceiling with dark beams, a crosshair and a grey gun at the bottom, AMMO 30 at top left, an HP 100/100 bar at left, a controls hint at bottom left and a white minimap with a yellow view cone at top right covering about a quarter of the width."></a></figure>
+          <p class="label">Latest run · 9 December 2026</p>
+          <h2><a href="./runs/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/">Raycaster Shooter</a></h2>
+          <p class="catalogue__meta">Inkling 2 Mini pi-adapted · Splash 1.8.0 · Pi coding agent over RPC driven by Tenaz main b5acbfc (it reports 0.9.0 (b5acbfc))</p>
+          <p>Tenaz ended COMPLETE after 1 h 57 min, 34 sessions and 13 task cards, all done. Every task review accepted first time; the first final review asked for one more task (T013, a wall drawn nearly black at close range), whose first builder ran over the turn budget and was continued, and the second final review accepted. The operator played it and judged it one of the most playable and best finished builds of this challenge so far. In a play test the spawn view matches the brief, Space opens the door, which is then drawn open, the mouse turns and three hits kill the enemy, which flashes yellow and leaves a body, if they land before it arrives. An enemy that reaches the player moves into the player&#x27;s own position, disappears from view and can no longer be hit. The enemy never hurts the player, and the minimap covers about a quarter of the width. Reasoning made 55% of 0.34 million output tokens, because Inkling still reasons at effort none, and decode ran at 59 tok/s with the host at the warning memory level throughout.</p>
+          <div class="actions"><a href="./demos/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/">Play build ↗</a><a class="action--quiet" href="./challenges/raycaster-shooter/">Compare attempts →</a></div>
         </div>
       </section>
       <section class="band" id="run-archive" aria-labelledby="tasks-title">
@@ -142,7 +142,7 @@
         <h2 class="h-section" id="reading-title">Read the result, then the numbers.</h2>
         <div class="guide">
           <div><h3>What did the model produce?</h3><p>Captures and playable builds show the output. Each run sheet lists the checks and limitations recorded for that execution.</p><div class="actions"><a href="./demos/">Browse the builds →</a></div></div>
-          <div><h3>What did the runtime measure?</h3><p>Decode, prefill, latency and session totals answer different questions. Every measurement keeps its statistic, unit and sample count.</p><div class="actions"><a id="inference" href="./runs/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2/#inference">Inference example →</a><a id="session" href="./runs/raycaster-shooter-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi-run2/#session">Session example →</a><a href="./method/">Read the method →</a></div></div>
+          <div><h3>What did the runtime measure?</h3><p>Decode, prefill, latency and session totals answer different questions. Every measurement keeps its statistic, unit and sample count.</p><div class="actions"><a id="inference" href="./runs/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/#inference">Inference example →</a><a id="session" href="./runs/raycaster-shooter-inkling-2-mini-pi-adapted-q80-splash-v180-tenaz-main-pi-builder-off-judges-high/#session">Session example →</a><a href="./method/">Read the method →</a></div></div>
         </div>
       </section>
       <aside class="reading-note" id="measurement-scope"><p>This is an evidence archive, with single executions and uneven test coverage. It is not a leaderboard. Local and provider-hosted speeds are not directly comparable.</p></aside>
