@@ -1,0 +1,38 @@
+/* Page and canvas styling. The display canvas keeps its own pixel grid:
+   the game draws into a 480x270 buffer and blits it up by a whole number,
+   so the browser must never smooth it again (R11). */
+
+:root {
+  color-scheme: dark;
+  --page-bg: #14181d;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--page-bg);
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+#view {
+  /* intrinsic size comes from the canvas width/height attributes, set by
+     src/main.js from src/config.js; shrink to fit smaller windows */
+  max-width: 100vw;
+  max-height: 100vh;
+  image-rendering: pixelated;
+  outline: none;
+  background: #000;
+}
+
+#view:focus-visible {
+  box-shadow: 0 0 0 2px #f2c14e;
+}
