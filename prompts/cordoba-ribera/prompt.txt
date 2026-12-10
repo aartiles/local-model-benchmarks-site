@@ -1,0 +1,59 @@
+Build a small 3D driving game in a single file, `index.html`, in the current
+folder: one lap of the riverside of Córdoba, Spain, around the Guadalquivir,
+crossing it by two bridges.
+
+## The lap
+
+The Guadalquivir runs roughly east to west through Córdoba. The old town is
+on the north bank; the Mezquita-Catedral rises just behind the riverside, a
+short way north of the Roman bridge.
+
+The lap is a closed loop driven anticlockwise as seen from above:
+
+1. Start on the north bank at the Puerta del Puente, the Renaissance gate at
+   the north end of the Roman bridge.
+2. Cross the river southwards over the Puente Romano, the long stone bridge
+   of 16 arches.
+3. At the south end, pass the Torre de la Calahorra, the fortified gate tower
+   that guards the bridge.
+4. Drive east along the south bank, upstream, to the Puente de Miraflores,
+   the modern bridge east of the Roman one.
+5. Cross back north over the Puente de Miraflores.
+6. Drive west along the north bank, the Ribera and the Ronda de Isasa, back
+   to the Puerta del Puente.
+
+The river has several old Arab water mills. Show at least these:
+
+- the Molino de la Albolafia with its great water wheel, on the north bank
+  just downstream (west) of the Roman bridge;
+- the Molino de Martos, on the north bank near the east end of the lap.
+
+Fill the banks with what you would see there: low old buildings in the old
+town, trees and palms along the riverside walks, the river islands with
+reeds, and the Mezquita-Catedral in the background. Make it look as much
+like the real place as you can.
+
+## The game
+
+- A car the player drives with the arrow keys or WASD, with a chase camera.
+- The car stays on the ground. It cannot drive into the river: the only way
+  across is over the two bridges.
+- An automatic lap: pressing `L`, or opening the page with `?autodrive=1`,
+  makes the car drive the whole lap by itself, at a steady pace, from the
+  Puerta del Puente back to the Puerta del Puente, over both bridges.
+  With `?autodrive=1` the lap starts as soon as the page loads.
+- A small on-screen hint with the controls.
+
+## Rules
+
+- Everything in one file, `index.html`. You may load three.js and its addons
+  from a CDN with a pinned version. No other downloads, images, models or
+  external assets: build all geometry and textures in code.
+- No web search or browsing.
+- It must run in a current desktop Chrome at 1280×720 and keep a smooth
+  frame rate.
+- Check your work before you finish: the page must load without errors, and
+  the automatic lap must go round the whole loop.
+
+When you finish, summarise what you built and anything that is unfinished or
+untested.

@@ -16,6 +16,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/blender-mcp-pagoda/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/cordoba-ribera/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/digger-3d/</loc>
   </url>
   <url>
@@ -83,6 +86,12 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/blender-mcp-pagoda-sushi-v160/viewer/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off-run2/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/digger-3d/</loc>
@@ -331,6 +340,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/blender-mcp-pagoda/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/cordoba-ribera/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/digger-3d/</loc>
   </url>
   <url>
@@ -377,6 +389,12 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/blender-mcp-pagoda-sushi-v160/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off-run2/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/digger-3d/</loc>
