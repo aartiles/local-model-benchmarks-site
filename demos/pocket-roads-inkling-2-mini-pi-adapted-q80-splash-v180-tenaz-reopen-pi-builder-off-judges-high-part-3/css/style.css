@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: #0d1420;
+  color: #e8edf4;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage-wrap { position: fixed; inset: 0; }
+#stage {
+  position: absolute; inset: 0;
+  background: linear-gradient(#1a2740 0%, #24344f 55%, #101a2b 100%);
+}
+.hud {
+  position: absolute; top: 0.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 0.75rem; align-items: center;
+  background: rgba(8, 12, 20, 0.72); border: 1px solid #33415a; border-radius: 0.6rem;
+  padding: 0.35rem 0.7rem; z-index: 5; font-size: 0.8rem;
+}
+.hud-item { display: flex; flex-direction: column; align-items: center; }
+.hud-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8fa1bd; }
+.hud-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hud-btn {
+  background: #26334a; color: inherit; border: 1px solid #3a4a66; border-radius: 0.4rem;
+  padding: 0.3rem 0.55rem; cursor: pointer; font-size: 0.75rem;
+}
+.controls { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; padding: 0.6rem; z-index: 5; pointer-events: none; }
+.cluster { display: flex; gap: 0.6rem; pointer-events: auto; align-items: flex-end; }
+.ctl {
+  font-size: 1.4rem; padding: 0.8rem 1.1rem; border-radius: 0.8rem;
+  border: 1px solid #3a4a66; background: rgba(22, 32, 48, 0.85); color: #e8edf4;
+  touch-action: none; cursor: pointer;
+}
+.ctl:active { background: #3a5170; }
+.pedal.throttle { background: rgba(24, 64, 40, 0.9); border-color: #2f6b46; }
+.pedal.brake { background: rgba(76, 34, 34, 0.9); border-color: #7b3a3a; }
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 8, 14, 0.78); z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-panel { text-align: center; }
+.overlay-panel h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+.overlay-panel p { color: #9fb0c9; margin-bottom: 1rem; }
+.overlay-panel button {
+  font-size: 1.1rem; padding: 0.6rem 1.6rem; border-radius: 0.6rem; border: 1px solid #4a6a8f;
+  background: #2c4a6e; color: #fff; cursor: pointer;
+}
+.result-award { font-size: 2.4rem; font-weight: 800; margin: 0.2rem 0; text-transform: uppercase; letter-spacing: 0.08em; }
+.result-award.gold { color: #f5c542; }
+.result-award.silver { color: #cfd6e0; }
+.result-award.bronze { color: #cd8b52; }
+.result-time { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
+
+@media (max-height: 500px) {
+  .hud { font-size: 0.7rem; }
+  .ctl { padding: 0.5rem 0.8rem; font-size: 1.1rem; }
+}
+@media (orientation: portrait) {
+  .controls { flex-direction: column; justify-content: flex-end; gap: 0.4rem; }
+}
+
+.placement-marker {
+  position: absolute; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid #ffd166; box-shadow: 0 0 10px #ffd166;
+  transform: translate(-50%, -50%); z-index: 11; display: none; pointer-events: none;
+}
+#ready-overlay.physical-setup { pointer-events: none; background: rgba(5, 8, 14, 0.35); }
+#ready-overlay.physical-setup .overlay-panel { pointer-events: auto; }
+#mode-hint { color: #9fb0c9; font-size: 0.8rem; margin: 0.1rem 0 0.35rem; padding: 0.3rem 0.9rem; border-radius: 8px; background: rgba(43, 74, 99, 0.35); }
+#btn-mode-toggle, #btn-save-anchor { background: #2b4a63; color: #eaf2f8; border: 1px solid #3d6584; border-radius: 10px; padding: 0.45rem 0.9rem; font-size: 0.85rem; margin: 0.2rem; cursor: pointer; }
+#ready-overlay .overlay-panel { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; max-width: min(92vw, 560px); }
+#ready-overlay .overlay-panel button { margin: 0; }
+#ready-overlay #best-time { min-height: 1.2em; margin-bottom: 0; }
+
+.preview-bg {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.55;
+  background-size: cover; background-position: center;
+}
+#ready-overlay .overlay-panel { position: relative; z-index: 1; }
+.best-time { color: #f0d78a; font-weight: 600; font-size: 0.95rem; min-height: 1.2em; }
