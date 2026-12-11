@@ -97,6 +97,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off-run2/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
   </url>
   <url>
@@ -404,6 +407,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-qwen38-27b-pi-adapted-splash-v180-pi-off-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>

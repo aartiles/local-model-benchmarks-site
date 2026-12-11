@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>109 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>110 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,14 +50,14 @@
         <h1 class="display sheet__title">Córdoba Ribera Loop</h1>
         <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session, no runner; a fixed checklist the model never sees.</p>
         <div class="actions">
-          <a href="#runs">Compare 4 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 5 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">4 recorded attempts</p>
+          <p class="label">5 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -135,6 +135,25 @@
               <a href="../../demos/cordoba-ribera-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-qwen38-flash-next-exl3-26-sushi-v193-pi-medium-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red car on a humped sandstone bridge with ribbed arches and low parapets, heading south over a teal river; at the far end a square sandstone tower with corner turrets stands beside a dark riverside road, with a palm in front of it, and beyond it sandy ground, round orange trees and cream houses with dark windows and red roof edges under a pale blue sky.">
+              <figcaption>Córdoba Ribera Loop · Qwen 3.8 Flash Next EXL3 2.6 bpw + Sushi 1.9.3 + Pi, thinking medium · automatic lap after 4 s on the Puente Romano, heading for the Calahorra, the game canvas captured in the desktop app&#x27;s browser at 1600×900, without the HTML overlays</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">11 December 2026</p>
+              <h3>Qwen 3.8 Flash Next (EXL3 2.6 bpw)</h3>
+              <p class="note">Sushi 1.9.3, thinking medium, 128K context · Pi 1.8.0, no runner</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 23 min with 47 requests and 54,720 output tokens, without compacting; the model read 13 screenshots of its own page. All seven checklist items pass: a narrow river between stone quays with reed islands, a humped Roman bridge, the Puerta del Puente as an arch, the Calahorra, and three mills with their wheels in the water. The automatic lap takes 42.5 s without reversing and stays on the axis of both decks; only the river has a collider, so at the end of the lap the car coasts through the gate&amp;rsquo;s pillars. Miraflores is drawn as a cable-stayed bridge, and Martos stands just west of it. Unlike run 4 the map is the right way round. The lap runs at a median 120 fps. The model first wrote the page outside its project folder and moved it in itself. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>
