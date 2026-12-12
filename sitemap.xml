@@ -100,6 +100,15 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-claude-opus-5-5-claude-desktop-high/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-claude-fable-5-2-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-claude-haiku-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-claude-opus-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>
   </url>
   <url>
@@ -434,6 +443,15 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-claude-opus-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-claude-fable-5-2-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-claude-haiku-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-claude-opus-5-5-claude-desktop-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>

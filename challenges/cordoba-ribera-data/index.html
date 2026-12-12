@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>117 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>120 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,14 +50,14 @@
         <h1 class="display sheet__title">Córdoba Ribera Loop, data pack</h1>
         <p class="lede">Level 2 of 3 of the Córdoba Ribera Loop: the same one-shot three.js driving lap of the Guadalquivir, out over the Puente Romano and back over the Puente de Miraflores, but the agent also gets a 141 KiB data pack of the real place: the lap along the real streets, the river and its islands, both bridges, eight monuments, 777 building footprints, 309 trees and the terrain. Level 1 measures what the model knows about Córdoba; this level measures how well it turns real map data into a scene and a lap. One Pi session, no runner; a fixed checklist the model never sees.</p>
         <div class="actions">
-          <a href="#runs">Compare 4 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 7 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera-data/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">4 recorded attempts</p>
+          <p class="label">7 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -135,6 +135,63 @@
               <a href="../../demos/cordoba-ribera-data-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-data-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-data-claude-haiku-5-5-claude-desktop-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red hatchback seen from behind on a flat grey asphalt deck with pale kerbs and no parapets, crossing a deep blue river; ahead on the far bank a tan block gate, low buildings and hills, on the right two water wheels beside low mill buildings on a grassy island.">
+              <figcaption>Córdoba Ribera Loop, data pack · Claude Haiku 5.5 + Claude Code desktop session, effort high (cloud baseline) · automatic lap after 10 s on the Puente Romano, heading for the Calahorra, captured in headless Chrome at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>Claude Haiku 5.5</h3>
+              <p class="note">Claude Code 2.1.345 desktop session, effort high · file tools and the shell only, by the operator’s note</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in 50 min with 77 model calls, 73 tool calls and 198,735 output tokens, 136,345 of them reasoning, without compacting; the model read 7 screenshots of its own page. The page fetches the pack and builds the scene from it: water drawn on a grid with the same test that stops the car, buildings extruded from their footprints, both bridges on the real axes as flat asphalt decks on piers, the Puerta del Puente and the Calahorra as gate passages, mills with wheels and a generic Mezquita. The automatic lap drives the pack’s route through the car’s own physics and closes in 92 s, never more than 8.4 m from the route; every data check passes. The lap runs at a median 120 fps. At the bridges the car can stop up to 1.5 m past the deck edge, and only the river is a collider. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-data-claude-haiku-5-5-claude-desktop-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-data-claude-haiku-5-5-claude-desktop-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-data-claude-opus-5-5-claude-desktop-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red hatchback seen from behind on the stone-paved Puente Romano between sandstone parapets over a grey-green river; ahead the crenellated Calahorra, white and cream houses with red roofs and trees on the left bank, a reed island with trees on the right, the minimap at the top right.">
+              <figcaption>Córdoba Ribera Loop, data pack · Claude Opus 5.5 + Claude Code desktop session, effort high (cloud baseline) · automatic lap after 10 s on the Puente Romano, heading for the Calahorra, captured in headless Chrome at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>Claude Opus 5.5</h3>
+              <p class="note">Claude Code 2.1.345 desktop session, effort high · file tools and the shell only, by the operator’s note</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in 35 min with 43 model calls, 52 tool calls and 206,821 output tokens, 119,314 of them reasoning, compacting its context once; the model read 17 screenshots of its own page. The page fetches the pack and builds the most detailed scene of the three baselines from it: shaped banks and animated water with foaming weirs, all 777 buildings at their heights with tiled roofs, a 16-arch Puente Romano with cutwaters, parapets and a statue, Miraflores with railings and lamps, a crenellated Calahorra, the Mezquita-Catedral and the Albolafia with its wheel. Water and buildings both stop the car. The automatic lap drives the pack’s route through the car’s own physics and closes in 138 s, never more than 3.1 m from the route; every data check passes. The lap runs at a median 120 fps. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-data-claude-opus-5-5-claude-desktop-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-data-claude-opus-5-5-claude-desktop-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-data-claude-fable-5-2-claude-desktop-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red hatchback seen from behind on the stone-paved Puente Romano between sandstone parapets over a grey-green river; ahead the crenellated Calahorra with a white column beside it, cream apartment blocks and palms on the left bank, a reed island with dark trees on the right, the minimap at the top right.">
+              <figcaption>Córdoba Ribera Loop, data pack · Claude Fable 5.2 + Claude Code desktop session, effort high (cloud baseline) · automatic lap after 10 s on the Puente Romano, heading for the Calahorra, captured in headless Chrome at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>Claude Fable 5.2</h3>
+              <p class="note">Claude Code 2.1.345 desktop session, effort high · file tools and the shell only, by the operator’s note</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in 50 min with 57 model calls, 82 tool calls and 248,054 output tokens, 157,578 of them reasoning, compacting its context once; the model read 32 screenshots of its own page. The page fetches the pack and builds the scene from it on 1 m to 3 m rasters: the river with walls, banks and reeds, all 777 buildings on their footprints, a 16-arch Puente Romano along the real bend, Miraflores as a steel girder, a crenellated Calahorra, a Mezquita-Catedral with roofed naves and patio, and the Albolafia with its wheel. The automatic lap moves the car along a fixed path from the pack’s route, on drivable ground throughout, and closes in 110 s, never more than 12.7 m from the route; every data check passes. The lap runs at a median 120 fps. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-data-claude-fable-5-2-claude-desktop-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-data-claude-fable-5-2-claude-desktop-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>
