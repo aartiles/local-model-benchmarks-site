@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>123 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>125 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,14 +50,14 @@
         <h1 class="display sheet__title">Córdoba Ribera Loop</h1>
         <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session per local run, no runner. Cloud baselines use one-shot sessions in Claude Code or Codex CLI. The model never sees the fixed checklist.</p>
         <div class="actions">
-          <a href="#runs">Compare 11 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 13 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">11 recorded attempts</p>
+          <p class="label">13 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -268,6 +268,44 @@
               <a href="../../demos/cordoba-ribera-gpt-6-luna-codex-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-gpt-6-luna-codex-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-gemini-4-carbon-antigravity-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red coupe driving south on the cobblestone Puente Romano between sandstone parapets and wrought-iron lanterns, over a deep teal Guadalquivir river with reed beds on the right and a stone mill on the left; ahead stands the crenellated twin-tower Torre de la Calahorra with its arched gate flanked by white Andalusian houses with red tiled roofs and palms under a warm golden sky, with the HUD and minimap at top left and controls bar at bottom.">
+              <figcaption>Córdoba Ribera Loop · Gemini 4 Carbon + Antigravity desktop session, effort high (cloud baseline) · automatic lap after 4.8 s on the Puente Romano heading for the Calahorra, captured in headless Chrome at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>Gemini 4 Carbon</h3>
+              <p class="note">Antigravity hub-2.40.0 desktop session, effort high · empty project outside the repo, file tools and shell only by operator note</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in 36 min with 51 model calls, 75 tool calls (66 excluding UI updates) and 125,789 output tokens; the model read 22 headless Chrome screenshots back across a geometry-merge fix and two visual polish passes. All seven checklist items pass. The automatic lap closes in 46.4 s over 1.16 km back at the Puerta del Puente (0.000 m), staying within 0.011 m of the Roman bridge axis and 1.24 m of Miraflores without reversing; corridor clamping keeps the car 8.9 to 12.1 m from the water away from the bridges. Features flush cobbled bridges, a twin-tower Calahorra with horseshoe arch and barbican, Corten-steel V-pier Miraflores, Albolafia with turning wheel, Martos with four arched millraces, a detailed Mezquita-Catedral with striped blind arches, geranium balconies and an SVG minimap. Runs at a locked 59.9 fps in headless Chrome (60 Hz cap). Loads three.js 0.162.0 from a CDN.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-gemini-4-carbon-antigravity-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-gemini-4-carbon-antigravity-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-gemini-4-neon-antigravity-subagent-high-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A crimson coupe driving south on the cobblestone Puente Romano between sandstone parapets, lanterns and the mid-bridge San Rafael shrine on the left, over a teal Guadalquivir river with reed islands and a ruined riverside mill on the right; ahead stands the crenellated Torre de la Calahorra flanked by white and ochre houses, trees and palms under a sunset sky, with HUD panels at top left and right and controls hint at bottom left.">
+              <figcaption>Córdoba Ribera Loop · Gemini 4 Neon + Antigravity isolated subagent, effort high (cloud baseline) · automatic lap after 4 s on the Puente Romano heading for the Calahorra, captured in headless Chrome at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>Gemini 4 Neon</h3>
+              <p class="note">Antigravity hub-2.40.0 isolated subagent, effort high · fresh conversation, MCP and subagents disabled, empty folder outside the repo</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in 11 min with 16 model calls, 19 tool calls and 78,021 output tokens; the model read 8 headless Chrome screenshots back. An attempted visual polish edit timed out after 60 s on a non-workspace write prompt, so it delivered its verified first build. All seven checklist items pass. The automatic lap closes in 56.4 s back at the Puerta del Puente (3.6 m), within 0.000 m of the Roman bridge axis and 0.08 m of Miraflores without reversing; embankment bounds stop manual pushes 2.1 to 2.8 m from the water on all eight bank tests, and both bridges cross manually both ways. Includes 16-arch cobbled Puente Romano, Puerta del Puente, Calahorra, Corten Miraflores, Albolafia wheel, Martos mill, Mezquita-Catedral, Triunfo column, reed islands and canvas minimap, with minor unpolished abutment steps at the Roman bridge ends. Runs at a locked 59.9 fps in headless Chrome (60 Hz cap). Loads three.js 0.170.0 from a CDN.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-gemini-4-neon-antigravity-subagent-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-gemini-4-neon-antigravity-subagent-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>

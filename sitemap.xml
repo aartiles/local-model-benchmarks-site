@@ -121,6 +121,12 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-gemini-4-carbon-antigravity-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-gemini-4-neon-antigravity-subagent-high/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-gpt-6-2-sol-codex-high/</loc>
   </url>
   <url>
@@ -418,9 +424,6 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/obby-3d/</loc>
   </url>
   <url>
-    <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/pagoda-garden/</loc>
-  </url>
-  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/pocket-ledger/</loc>
   </url>
   <url>
@@ -476,6 +479,12 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-gemini-4-carbon-antigravity-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-gemini-4-neon-antigravity-subagent-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-gpt-6-2-sol-codex-high/</loc>
