@@ -42,22 +42,22 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>120 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 9 December 2026</span><span>121 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
         <p class="label">Workload &middot; Agentic game · 3D driving lap of a real place &middot; Revision 1</p>
         <h1 class="display sheet__title">Córdoba Ribera Loop</h1>
-        <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session per local run, no runner, and a one-shot Claude Code session per cloud baseline; a fixed checklist the model never sees.</p>
+        <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session per local run, no runner. Cloud baselines use one-shot sessions in Claude Code or Codex CLI. The model never sees the fixed checklist.</p>
         <div class="actions">
-          <a href="#runs">Compare 8 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 9 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">8 recorded attempts</p>
+          <p class="label">9 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -211,6 +211,25 @@
               <a href="../../demos/cordoba-ribera-claude-fable-5-2-claude-desktop-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-claude-fable-5-2-claude-desktop-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-gpt-6-3-astra-codex-high-gameplay.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A red sports car on the stone Puente Romano crossing a reflective river towards the crenellated Calahorra, with a minimap and speed display.">
+              <figcaption>Córdoba Ribera Loop · GPT-6.3 Astra + Codex CLI, effort high (cloud baseline) · about 8 s into the automatic lap in desktop Chrome at 1280×720</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">12 December 2026</p>
+              <h3>GPT-6.3 Astra</h3>
+              <p class="note">Codex CLI 0.177.1, effort high · one ephemeral session, restricted shell sandbox</p>
+            </header>
+            <div class="record-tag"><span class="mark mark--accent">Cloud baseline</span></div>
+            <p class="compare__summary">Completed in about 16 min with 43 shell calls and 34,156 output tokens, 6,109 of them reasoning. All seven checklist items pass. The 1.18 km automatic lap takes 73.57 s, follows the axis of both bridges and returns to the start. The nearly rectangular route includes a sixteen-arch Roman bridge, the Puerta del Puente, the Calahorra, both north-bank mills and the Mezquita. The model verified the route in simulation when Chrome could not start inside its sandbox. The original build was then scored in desktop Chrome at a median 120.5 fps. Three.js loads from a CDN.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-gpt-6-3-astra-codex-high/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-gpt-6-3-astra-codex-high/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>
