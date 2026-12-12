@@ -19,6 +19,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/cordoba-ribera/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/cordoba-ribera-data/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/challenges/digger-3d/</loc>
   </url>
   <url>
@@ -86,6 +89,27 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/blender-mcp-pagoda-sushi-v160/viewer/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-claude-fable-5-2-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-claude-haiku-5-5-claude-code-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-claude-opus-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-qwen38-27b-pi-adapted-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>
@@ -352,6 +376,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/cordoba-ribera/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/cordoba-ribera-data/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/prompts/digger-3d/</loc>
   </url>
   <url>
@@ -398,6 +425,27 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/blender-mcp-pagoda-sushi-v160/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-claude-fable-5-2-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-claude-haiku-5-5-claude-code-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-claude-opus-5-5-claude-desktop-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-qwen38-27b-pi-adapted-splash-v180-pi-off/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-qwen38-flash-next-exl3-26-sushi-v193-pi-medium/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-inkling-2-mini-pi-adapted-q80-splash-v180-pi-off/</loc>

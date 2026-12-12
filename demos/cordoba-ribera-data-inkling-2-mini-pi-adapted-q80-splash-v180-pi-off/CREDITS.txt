@@ -1,0 +1,10 @@
+Córdoba Ribera Loop, data pack — credits and licences
+
+index.html embeds the workload's data pack, cordoba-data.json, unchanged, in a JSON script block. It is a database derived from
+OpenStreetMap and released under the Open Database License (ODbL) 1.0:
+  Data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+  ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+Its terrain comes from the IGN MDT05 (Modelo Digital del Terreno, 5 m):
+  © Instituto Geográfico Nacional de España, CC BY 4.0, https://www.ign.es
+
+index.html was written by the model in this run and loads three.js 0.160.0 (MIT) from a CDN.
