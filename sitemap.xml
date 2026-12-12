@@ -121,6 +121,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-gpt-6-2-sol-codex-high/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/cordoba-ribera-gpt-6-3-astra-codex-high/</loc>
   </url>
   <url>
@@ -467,6 +470,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-data-qwen4-35b-a3b-udq4km-splash-v180-pi-high/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-gpt-6-2-sol-codex-high/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/cordoba-ribera-gpt-6-3-astra-codex-high/</loc>
