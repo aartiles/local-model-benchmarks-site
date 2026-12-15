@@ -268,9 +268,6 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-deepseek-v41-flash-sushi-v181-tenaz-fx/</loc>
   </url>
   <url>
-    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-gpt-6-3-astra-codex/</loc>
-  </url>
-  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-hy4-flash-sushi-v180-tenaz-fx/</loc>
   </url>
   <url>
@@ -287,6 +284,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-qwen38-flash-next-exl3-26-sushi-v193-tenaz-pi-sol-codex-roles/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/</loc>
@@ -694,9 +694,6 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-gpt-6-2-astra-codex/</loc>
   </url>
   <url>
-    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-gpt-6-3-astra-codex/</loc>
-  </url>
-  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-hy4-flash-sushi-v180-tenaz-fx/</loc>
   </url>
   <url>
@@ -713,6 +710,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-qwen38-27b-pi-adapted-splash-v170-tenaz-main-pi/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-qwen38-flash-next-exl3-26-sushi-v193-tenaz-pi-sol-codex-roles/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pocket-roads-qwen38-flash-next-stq275-sushi-v190-tenaz-fx/</loc>

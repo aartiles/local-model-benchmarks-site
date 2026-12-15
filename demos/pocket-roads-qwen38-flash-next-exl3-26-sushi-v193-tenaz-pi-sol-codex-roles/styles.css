@@ -1,0 +1,329 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --panel: #141824;
+  --ink: #e8eaf2;
+  --muted: #9aa1b5;
+  --accent: #ffb454;
+  --accent-2: #6ea8ff;
+  --display-font: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --mono-font: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+/* Supplied fonts, served locally from assets/fonts (R29); the license
+   notices stay next to the files and nothing is fetched from a CDN. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-extrabold-italic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/ibm-plex-mono-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+#brand-mark {
+  display: block;
+  width: 44px;
+  height: auto;
+  flex: none;
+}
+
+#preview-screen h1 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stage-summary {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.95rem;
+}
+
+#stage-preview-image {
+  max-width: min(720px, 92vw);
+  /* Fit the 1008 x 567 opening: cap the height so the title, summary,
+     image and both mode choices stay in the viewport. width: auto keeps
+     the natural 1600:896 ratio at the cap (measured ~557 x 312). */
+  max-height: min(312px, 55vh);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.mode-choices {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover { border-color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.mode-choices button { min-width: 12rem; }
+
+#play-screen {
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+#play-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 1100px);
+  /* Column flex container so the canvas fills the area through flex
+     sizing: the area's height comes from flex growth, which is not a
+     definite height for percentage resolution, so `height: 100%` on
+     the canvas would fall back to its intrinsic 2:1 aspect ratio. */
+  display: flex;
+  flex-direction: column;
+  background: #05060a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+}
+
+#placement-marker {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+}
+
+/* Physical setup (R11): the marker and calibration bar appear only
+   while a physical-mode play screen is up; the play area swallows
+   touch panning so dragging the marker does not scroll the page. */
+#play-area.placement-active #placement-marker { display: block; }
+#play-area.placement-active { touch-action: none; }
+
+/* Placement lock (T050, R11/R13): once the run has started the saved
+   anchor is the camera's reference, so the marker reads as a fixed
+   target — dashed and dimmed — and Save placement is greyed out. */
+#play-area.placement-locked #placement-marker {
+  border-style: dashed;
+  opacity: 0.6;
+}
+#play-area.placement-locked #save-calibration {
+  opacity: 0.45;
+  cursor: default;
+}
+#play-area.placement-locked #calibration-hint { color: var(--ink); }
+
+#placement-marker::before,
+#placement-marker::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+
+#placement-marker::before { left: 50%; top: -8px; width: 2px; height: 42px; transform: translateX(-50%); }
+#placement-marker::after { top: 50%; left: -8px; height: 2px; width: 42px; transform: translateY(-50%); }
+
+#hud {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono-font);
+  font-size: 1.02rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+#hud-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+#mute-toggle, #pause-button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: rgba(10, 12, 18, 0.72);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
+  cursor: pointer;
+  /* Reachable touch targets at tablet sizes (R34). */
+  min-height: 40px;
+  min-width: 44px;
+}
+
+#calibration-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(10, 12, 18, 0.72);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+}
+
+#play-area.placement-active #calibration-bar { display: flex; }
+
+#calibration-bar p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+#controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: min(100%, 1100px);
+  touch-action: none;
+}
+
+.control-group {
+  display: flex;
+  gap: 0.5rem;
+  touch-action: none;
+}
+
+#controls button {
+  min-width: 4.5rem;
+  min-height: 3rem;
+  font-size: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* Landscape (R6): steering on the left, labeled pedals on the right. */
+@media (orientation: landscape) {
+  #controls {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  #controls-steer { order: 0; }
+  #controls-pedals { order: 1; margin-left: auto; }
+
+  #controls button {
+    min-height: 3.5rem;
+    min-width: 5.5rem;
+  }
+}
+
+/* Compact landscape tablets (R34): tighten the opening and play chrome so
+   the artwork, both mode choices, the HUD and every driving control stay
+   in view and reachable without shrinking touch targets. */
+@media (orientation: landscape) and (max-height: 640px) {
+  .screen { gap: 0.6rem; padding: 0.9rem; }
+  .brand { gap: 0.6rem; }
+  #brand-mark { width: 36px; }
+  #preview-screen h1 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+  #stage-preview-image { max-height: min(240px, 44vh); }
+
+  #play-screen { padding: 0.4rem; gap: 0.4rem; }
+  #hud { top: 0.4rem; left: 0.4rem; right: 0.4rem; gap: 0.6rem; font-size: 0.92rem; }
+  #calibration-bar { padding: 0.3rem 0.6rem; bottom: 0.4rem; }
+
+  #controls button { min-height: 3.25rem; min-width: 5rem; }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.88);
+  z-index: 10;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+}
+
+.overlay button { min-height: 44px; min-width: 11rem; }
+
+#result-summary {
+  color: var(--ink);
+  font-family: var(--mono-font);
+  font-size: 1.05rem;
+  margin: 0;
+}
