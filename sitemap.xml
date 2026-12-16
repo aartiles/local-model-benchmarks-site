@@ -250,6 +250,30 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-mlx8bit-mlx-serve-v26121-pi-high/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v176-fx-high/</loc>
   </url>
   <url>
@@ -260,6 +284,12 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v176-pi-xhigh/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run3/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-ternary-bonsai-2.5-splash-v173-temp0/</loc>
@@ -673,6 +703,33 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-mlx8bit-mlx-serve-v26121-pi-xhigh/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run3/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v176-fx-high/</loc>
   </url>
   <url>
@@ -686,6 +743,15 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v176-pi-xhigh/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run1/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run2/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run3/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/pagoda-garden-ternary-bonsai-2.5-splash-v173-temp0/</loc>

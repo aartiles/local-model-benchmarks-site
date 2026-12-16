@@ -42,24 +42,244 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machine: Apple M5 Pro · 64 GB unified memory</span><span>Run window 29 September — 15 December 2026</span><span>129 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machines: Apple M5 Pro · 64 GB and 24 GB unified memory</span><span>Run window 29 September — 16 December 2026</span><span>141 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
         <p class="label">Workload &middot; Agentic scene · voxel garden &middot; Revision 1</p>
         <h1 class="display sheet__title">Voxel Pagoda Garden</h1>
-        <p class="lede">One prompt to a coding agent: a creative, detailed voxel scene of a pagoda in a garden with cherry blossoms, in a single HTML file that opens in Chrome. One harness session, no runner. Qwen 3.8 Flash Next set the first result; Hy4-Flash repeated the same prompt, once with Qwen&#x27;s settings where Hy4 allows and once with Hy4&#x27;s defaults; Ternary Bonsai 2.5 27B on Splash repeated it at temperature 0 and 0.9; DeepSeek-V4.1-Flash on Sushi failed with the Hy4 settings and then completed with vision, temperature 0.6 and a 49K output limit, and completed again with its 2.7 bpw pack, on Sushi 1.8.1 and on the looped-decoder pre-release. Qwen 3.8 Flash Next returned on its STQ 2.75 bpw pack with Sushi&#x27;s looped decoder: three runs with the loop, which produced two broken pages and one without colour, and one without, which completed. Qwen4-35B-A3B on Splash ran it five times, with Pi and with fx (one fx session each, no runner), at efforts high and xhigh: three completed, one was stopped with a usable page and one failed at the output limit. On 5 December ddalcu&#x27;s 8-bit MLX pack of the same model ran it twice on MLX-Serve with Pi: at xhigh it failed at the output limit, at high it completed. On 15 December DeepSeek-V4.1-Flash returned on its 1214 pack with Sushi 1.9.3 and Pi 1.10.0 and completed, with Three.js and its fonts inlined.</p>
+        <p class="lede">One prompt to a coding agent: a creative, detailed voxel scene of a pagoda in a garden with cherry blossoms, in a single HTML file that opens in Chrome. One harness session, no runner. Qwen 3.8 Flash Next set the first result; Hy4-Flash repeated the same prompt, once with Qwen&#x27;s settings where Hy4 allows and once with Hy4&#x27;s defaults; Ternary Bonsai 2.5 27B on Splash repeated it at temperature 0 and 0.9; DeepSeek-V4.1-Flash on Sushi failed with the Hy4 settings and then completed with vision, temperature 0.6 and a 49K output limit, and completed again with its 2.7 bpw pack, on Sushi 1.8.1 and on the looped-decoder pre-release. Qwen 3.8 Flash Next returned on its STQ 2.75 bpw pack with Sushi&#x27;s looped decoder: three runs with the loop, which produced two broken pages and one without colour, and one without, which completed. Qwen4-35B-A3B on Splash ran it five times, with Pi and with fx (one fx session each, no runner), at efforts high and xhigh: three completed, one was stopped with a usable page and one failed at the output limit. On 5 December ddalcu&#x27;s 8-bit MLX pack of the same model ran it twice on MLX-Serve with Pi: at xhigh it failed at the output limit, at high it completed. On 15 December DeepSeek-V4.1-Flash returned on its 1214 pack with Sushi 1.9.3 and Pi 1.10.0 and completed, with Three.js and its fonts inlined. On 16 December Qwen4-35B-A3B ran it twelve times on a MacBook Pro with 24 GB, three times each with Splash 1.8.2 (UD-IQ3_XXS and UD-Q4_K_M) and Sushi 1.9.3 (STQ 3 bpw and STQ 2.25 bpw) and Pi at thinking high: ten pages render, and the two that do not are first-round runs of pairs whose other runs render.</p>
         <div class="actions">
-          <a href="#runs">Compare 21 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 33 attempts <span aria-hidden="true">&darr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">21 recorded attempts</p>
+          <p class="label">33 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run1-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A tall five-tier voxel pagoda with dark blue roofs, gold corner caps and red walls on a grey stone base, seen from above, its top running out of the frame; around it on green grass, pink cherry trees, stepped dark green evergreens, a red torii, glowing stone lanterns, a pond under a cherry tree and a red bridge over a stream, with grey block clouds, falling petals and the title Voxel Pagoda Garden at the top.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B UD-IQ3_XXS + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 1 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-IQ3_XXS, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 1 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 263 s with 4 requests: a 20,127-byte HTML file titled &#x27;Voxel Pagoda Garden — Cherry Blossom Scene&#x27; on Three.js 0.160.0 from unpkg. The model listed the empty folder, thought for 9.3k tokens, wrote the page in one call and ran a Node syntax check on its script. It never looked at the page. A tall five-tier pagoda with dark blue roofs, gold corner caps and red walls on a stone base, cherry trees, stepped evergreens, a red torii, stone lanterns, a pond under a cherry tree, a red bridge over a stream, block clouds and falling petals; the top of the pagoda runs out of the frame.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run1/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run1/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run2-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A close view of a five-tier voxel pagoda with teal roofs, gold corner caps and red-and-white walls filling most of the frame, with pink cherry trees, dark green trees, stone lanterns, a brown bridge over a blue pond, the edge of a red torii at the left and falling petals; the title Voxel Pagoda Garden at the top.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B UD-IQ3_XXS + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 2 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-IQ3_XXS, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 2 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 64 s with 3 requests: an 18,838-byte HTML file titled &#x27;Voxel Pagoda Garden 🌸&#x27; on Three.js 0.160.0 from jsDelivr. The first reply, 8.0k tokens with only 273 of reasoning, wrote the page; one edit followed and no check was run. It never looked at the page. The camera opens close on a five-tier pagoda with teal roofs, gold corner caps and red-and-white walls on a stone base, with cherry trees, dark green trees, stone lanterns, a brown bridge over a blue pond, the edge of a red torii and falling petals; the pagoda fills most of the frame.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run2/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run2/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run3-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square voxel grass island with a three-tier pagoda with dark roofs, red walls and a gold and red finial on a stone base, pink cherry trees, round green trees, a red torii, stone lanterns, a blue pond with a stone path, flower cubes, one block cloud and many falling petals under a pale sky; a title pill reads Voxel Pagoda Garden.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B UD-IQ3_XXS + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 3 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-IQ3_XXS, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 3 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 143 s with 3 requests: a 14,406-byte HTML file titled &#x27;🌸 Voxel Pagoda Garden&#x27; on Three.js 0.160.0 and its OrbitControls from unpkg. One 15.4k-token reply, 9.5k of it reasoning, wrote the page; then a Node syntax check. It never looked at the page. A square grass island with a three-tier pagoda with dark roofs, red walls and a gold and red finial on a stone base, cherry trees, round green trees, a red torii, stone lanterns, a pond with a stone path, flower cubes, one block cloud and many falling petals.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run3/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-run3/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-Q4_K_M, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 1 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session failed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Failed: the page never renders. In 155 s and 3 requests the model wrote a 17,266-byte HTML file titled &#x27;Voxel Pagoda Garden — Sakura&#x27; on Three.js 0.160.0 from jsDelivr through an import map, checked only that its script parses, and stopped. Two of its builders create `new THREE.Object30D()` instead of `THREE.Object3D`, so the browser throws &#x27;THREE.Object30D is not a constructor&#x27; and the page stays an empty pink background under the title bar. The first reply was 8.0k tokens, only 580 of them reasoning.</p>
+            <div class="actions compare__actions">
+
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run1/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run2-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A round floating voxel island with a five-tier pagoda with slate-blue roofs, brown bands and a gold spire on a white base, the spire touching the top of the frame, a light-blue stream running to a pond, white-pink cherry trees, round green trees, a red torii, stone lanterns and drifting petals under a blue sky.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B UD-Q4_K_M + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 2 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-Q4_K_M, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 2 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 172 s with 5 requests: a 13,625-byte HTML file titled &#x27;Voxel Pagoda Garden 🌸&#x27; on Three.js r128 from cdnjs. The model listed the folder, wrote the page after 7.0k tokens of reasoning, ran a Node syntax check and made one edit. It never looked at the page. A round floating island with a five-tier pagoda with slate-blue roofs, brown bands and a gold spire on a white base, a stream running to a blue pond, white-pink cherry trees, round green trees, a red torii, stone lanterns and drifting petals; the spire touches the top of the frame.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run2/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run2/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run3-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A flat square voxel island in soft colours with a five-tier pagoda with teal-grey roofs and orange walls whose top runs out of the frame, pale pink cherry trees, small conifers, round trees, a dark torii with red posts, stone lanterns, a small bridge over a pond and white block clouds; a control panel at the bottom left.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B UD-Q4_K_M + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 3 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-Q4_K_M, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro, vision, 128K context, family default sampling, 49K output, thinking high, run 3 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 180 s with 3 requests: a 20,019-byte HTML file titled &#x27;Voxel Pagoda Garden&#x27; on Three.js r128 from cdnjs. One 15.1k-token reply, 7.1k of it reasoning, wrote the page; then a Node check that compiles its script. It never looked at the page. A flat square island in soft colours with a five-tier pagoda with teal-grey roofs and orange walls, pale cherry trees, conifers, round trees, a dark torii with red posts, stone lanterns, a small bridge over a pond and block clouds; the top of the pagoda runs out of the frame.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run3/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-udq4km-splash-v182-pi-high-24gb-run3/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run1-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square voxel island inside a low wooden fence with a five-tier pagoda with dark roofs, red bands, gold corner cubes and a gold spire on a white stone base, pink cherry trees, round green trees, a red arched bridge over a pond, a red torii, dark stone lanterns, a grey rock, flower cubes and white block clouds under a blue sky; the title Voxel Pagoda Garden at the top.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B STQ 3 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 1 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 3 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 32K context (the most that loaded), temperature 1.0, 49K output, thinking high, run 1 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 163 s with 3 requests: an 18,389-byte HTML file titled &#x27;Voxel Pagoda Garden&#x27; on Three.js r128 from cdnjs. One 16.7k-token reply, 9.6k of it reasoning, wrote the page; then a Node syntax check. It never looked at the page. A square island inside a low wooden fence with a five-tier pagoda with dark roofs, red bands, gold corner cubes and a gold spire on a white stone base, pink cherry trees, round green trees, a red arched bridge over a pond, a red torii, dark stone lanterns, a grey rock, flower cubes and white block clouds.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run1/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run1/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run2-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square voxel grass island with a three-tier pagoda with dark roofs, gold corner cubes, red walls and a gold spire on a stone platform, pink cherry trees, round green trees, a red torii with a black beam, a brown bridge over a blue pond, a path and coloured flower cubes under a blue sky; a title bar at the top.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B STQ 3 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 2 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 3 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 32K context (the most that loaded), temperature 1.0, 49K output, thinking high, run 2 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 117 s with 6 requests: an 11,558-byte HTML file titled &#x27;Voxel Pagoda Garden 🌸&#x27; on Three.js 0.160.0 and its OrbitControls from unpkg. The first reply, 8.0k tokens, wrote the page; the model then edited the stone platform and ran three Node checks against stand-ins for the Three.js classes. It never looked at the page. A square grass island with a three-tier pagoda with dark roofs, gold corner cubes, red walls and a gold spire on a stone platform, pink cherry trees, round green trees, a red torii with a black beam, a brown bridge over a pond, a path and flower cubes.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run2/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run2/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run3-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A round voxel grass island with a red pagoda of stacked red roofs with cream windows and a gold spire, pink and white cherry trees, round green trees, a red torii, flower cubes and falling petals under a blue sky; the title Voxel Pagoda Garden and a controls line at the top left.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B STQ 3 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 3 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 3 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 32K context (the most that loaded), temperature 1.0, 49K output, thinking high, run 3 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 173 s with 34 requests: an 18,227-byte HTML file titled &#x27;Voxel Pagoda Garden 🌸&#x27; on Three.js r128 from cdnjs. After writing the page and a Node syntax check, the model wrote a Node smoke test that runs the scene against stubbed Three.js classes. It failed nine times while the model made 9 edits to the test and 5 to the page, then passed six times in a row, and the model deleted it. It read its own HTML three times but never rendered the page or looked at it. A round grass island with a red pagoda of stacked red roofs, cream walls and a gold spire, pink and white cherry trees, round green trees, a red torii, a pond, flower cubes and falling petals, with orbit, zoom, pan and an auto-rotate toggle.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run3/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-run3/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 2.25 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 128K context, temperature 1.0, 49K output, thinking high, run 1 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session failed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Failed: the page never draws. In 104 s and 3 requests the model wrote a 14,310-byte HTML file titled &#x27;Voxel Pagoda Garden&#x27; on Three.js 0.160.0 from jsDelivr, checked only that its script parses, and stopped. It hands colours to Three.js as strings where a Color object is expected, so Three.js logs &#x27;Unknown color&#x27; once per character and then throws &#x27;color.toArray is not a function&#x27;; the page stays black under its title line.</p>
+            <div class="actions compare__actions">
+
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run1/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run2-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square voxel island inside a brown fence with a tall four-tier pagoda with dark roofs and white walls with red frames whose top runs out of the frame, dense pink cherry trees, round green trees, a red torii, stone lanterns, a blue pond, pale block clouds and falling petals under a blue sky.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B STQ 2.25 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 2 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 2.25 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 128K context, temperature 1.0, 49K output, thinking high, run 2 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 150 s with 12 requests: a 13,757-byte HTML file titled &#x27;Voxel Pagoda Garden&#x27; on Three.js 0.128.0 from jsDelivr. The first reply, 10.3k tokens, wrote the page; the model then made three edits, ran a Node syntax check, built a Node harness of stand-in Three.js classes, extended it twice and ran the scene in it. It read its own HTML twice but never looked at the rendered page. A square island inside a brown fence with a tall four-tier pagoda with dark roofs and white walls with red frames, dense pink cherry trees, round green trees, a red torii, stone lanterns, a blue pond, block clouds and falling petals, rotating by itself; the top of the pagoda runs out of the frame.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run2/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run2/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run3-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A square voxel grass island seen from farther out with a five-tier pagoda with dark roofs, red bands and a gold spire on a stone base, a red bridge over a blue pond, a red torii, a stone lantern, a path, pink cherry trees, round green trees and flower cubes under a pale blue sky; the title Voxel Pagoda Garden at the top left.">
+              <figcaption>Voxel Pagoda Garden · Qwen4-35B-A3B STQ 2.25 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · vision, thinking high, run 3 of 3 · headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (STQ 2.25 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro, vision, 128K context, temperature 1.0, 49K output, thinking high, run 3 of 3 · Pi 1.6.0</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 101 s with 3 requests: a 16,260-byte HTML file titled &#x27;Voxel Pagoda Garden&#x27; on Three.js 0.160.0 and its OrbitControls from jsDelivr. One 10.4k-token reply wrote the page; then a Node syntax check. It never looked at the page. A square grass island seen from farther out with a five-tier pagoda with dark roofs, red bands and a gold spire on a stone base, a red bridge over a pond, a red torii, a stone lantern, a path, pink cherry trees, round green trees and flower cubes, with orbit, zoom and pan.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run3/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/pagoda-garden-qwen4-35b-a3b-stq225bpw-sushi-v193-pi-high-24gb-run3/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
           <article class="compare__item">
             <figure class="capture capture--inline">
               <img src="../../assets/screenshots/pagoda-garden-deepseek-v4.1-flash-1214-27bpw-sushi-v193-vision-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A five-tier vermilion pagoda with teal and gold roofs, lit windows and a glowing gold spire on a floating grass island, with pink cherry trees, a red torii with lanterns, a pine, a dark cliff topped by red maples, flower beds and falling petals, under block clouds and birds in a golden-hour sky that runs from blue to orange; the title Sakura no Tō, The Vermilion Pagoda at top left, Dawn, Golden, Twilight and Night buttons at top right, the controls at bottom left and Auto-orbit, Petals, Reset view and Postcard buttons at bottom right">
@@ -442,7 +662,7 @@
 
       <details class="disclosure">
         <summary>Task requirements &amp; full brief</summary>
-        <div class="disclosure__body"><p>The same prompt, byte for byte, in each run; it is not published. The Hy4-Flash runs differ from the Qwen run in engine version (Sushi 1.8.0 against 1.0.5), Pi version, drafter (DFly2 against MTP), thinking level (Hy4 has no medium, so it ran at high with a 16,384-token budget) and working folder (empty against one with unrelated files). The Bonsai runs use Splash 1.7.3, a DFlash2 draft made for Qwen 3.8 27B and Pi&#x27;s medium thinking as medium, with no thinking budget. The DeepSeek runs use Sushi 1.8.1 with the routed experts streamed from the SSD, DSpark drafts and no thinking budget; its completed runs are set up for the best result, not for parity, the 2.7 bpw run differs from the 1.75 bpw run only in the pack and the SSD budget, and the loop run differs from the 2.7 bpw run only in the engine build. The Flash Next runs of 3 December use the STQ 2.75 bpw pack on Sushi 1.9.0-dev3 with vision, temperature 0, a 32,768-token output limit and the GPU wired limit raised to 60,000 MB; the loop runs and the no-loop run differ only in the loop flag. The Qwen4-35B-A3B runs of 4 December share the model, the Splash 1.7.6 command, the family&#x27;s default sampling (temperature 1.0), vision and a 49,152-token output limit, and differ in harness and effort; the earlier fx xhigh run also had its workspace outside the home folder and no skill catalog limit. The two runs of 5 December use the 8-bit MLX pack on MLX-Serve 26.12.1 with its MTP head, the Pi setup of 4 December and the server&#x27;s default temperature 0.80. The DeepSeek run of 15 December uses the 1214 pack on Sushi 1.9.3 with Pi 1.10.0 and the server as the workstation&#x27;s Raycast command starts it: an automatic 51 GiB budget (63 expert slots per layer), a 16 GB disk prefix cache and Sushi&#x27;s other defaults; the sampling, vision, output limit, prefetch and cache bias are those of the 1 December 2.7 bpw run. Throughput is compared in the temperature 0 reports rather than in charts, because the Qwen record states its decode figure as a weighted mean of request rates. Each build is a single run.</p><ul>            <li>Design an elaborate, colourful voxel scene of a pagoda in a garden with trees, including cherry blossoms.</li>
+        <div class="disclosure__body"><p>The same prompt, byte for byte, in each run; it is not published. The Hy4-Flash runs differ from the Qwen run in engine version (Sushi 1.8.0 against 1.0.5), Pi version, drafter (DFly2 against MTP), thinking level (Hy4 has no medium, so it ran at high with a 16,384-token budget) and working folder (empty against one with unrelated files). The Bonsai runs use Splash 1.7.3, a DFlash2 draft made for Qwen 3.8 27B and Pi&#x27;s medium thinking as medium, with no thinking budget. The DeepSeek runs use Sushi 1.8.1 with the routed experts streamed from the SSD, DSpark drafts and no thinking budget; its completed runs are set up for the best result, not for parity, the 2.7 bpw run differs from the 1.75 bpw run only in the pack and the SSD budget, and the loop run differs from the 2.7 bpw run only in the engine build. The Flash Next runs of 3 December use the STQ 2.75 bpw pack on Sushi 1.9.0-dev3 with vision, temperature 0, a 32,768-token output limit and the GPU wired limit raised to 60,000 MB; the loop runs and the no-loop run differ only in the loop flag. The Qwen4-35B-A3B runs of 4 December share the model, the Splash 1.7.6 command, the family&#x27;s default sampling (temperature 1.0), vision and a 49,152-token output limit, and differ in harness and effort; the earlier fx xhigh run also had its workspace outside the home folder and no skill catalog limit. The two runs of 5 December use the 8-bit MLX pack on MLX-Serve 26.12.1 with its MTP head, the Pi setup of 4 December and the server&#x27;s default temperature 0.80. The DeepSeek run of 15 December uses the 1214 pack on Sushi 1.9.3 with Pi 1.10.0 and the server as the workstation&#x27;s Raycast command starts it: an automatic 51 GiB budget (63 expert slots per layer), a 16 GB disk prefix cache and Sushi&#x27;s other defaults; the sampling, vision, output limit, prefetch and cache bias are those of the 1 December 2.7 bpw run. The twelve runs of 16 December are on a different machine, a MacBook Pro with 24 GB of unified memory at the default GPU limit, where Splash streams 39% (UD-IQ3_XXS) or 57% (UD-Q4_K_M) of the routed experts from the SSD and Sushi loads its packs resident; they use Splash 1.8.2 with incoai&#x27;s DFlash2 draft or Sushi 1.9.3 with the pack&#x27;s MTP head, Pi 1.6.0 in plain print mode at thinking high, vision, temperature 1.0 and a 49,152-token output limit, with a 32,768-token context for Sushi STQ 3 bpw and 131,072 for the rest. Their prompt is the one shown here, its two sentences on two lines, not compared byte for byte with the file the other runs used. Throughput is compared in the temperature 0 reports rather than in charts, because the Qwen record states its decode figure as a weighted mean of request rates. Each build is a single run.</p><ul>            <li>Design an elaborate, colourful voxel scene of a pagoda in a garden with trees, including cherry blossoms.</li>
             <li>Use any libraries, but deliver one HTML file that can be pasted and opened in Chrome.</li></ul></div>
       </details>
 
