@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machines: Apple M5 Pro · 64 GB and 24 GB unified memory</span><span>Run window 29 September — 16 December 2026</span><span>141 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machines: Apple M5 Pro · 64 GB and 24 GB unified memory</span><span>Run window 29 September — 16 December 2026</span><span>143 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,14 +50,14 @@
         <h1 class="display sheet__title">Córdoba Ribera Loop</h1>
         <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session per local run, no runner. Cloud baselines use one-shot sessions in Claude Code or Codex CLI. The model never sees the fixed checklist.</p>
         <div class="actions">
-          <a href="#runs">Compare 14 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 16 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">14 recorded attempts</p>
+          <p class="label">16 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -173,6 +173,44 @@
               <a href="../../demos/cordoba-ribera-deepseek-v4.1-flash-1214-27bpw-sushi-v193-pi-medium/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-deepseek-v4.1-flash-1214-27bpw-sushi-v193-pi-medium/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red car on the deck of the Roman bridge between stone parapets and lamp posts, heading south towards a round stone Calahorra with a conical red roof, with the green river on both sides, palms, low trees and ochre blocks of flats on the far bank; a speedometer at top right, the autopilot notice under it and the controls panel at bottom left.">
+              <figcaption>Córdoba Ribera Loop · Qwen4-35B-A3B UD-IQ3_XXS + Splash 1.8.2 + Pi on a 24 GB MacBook Pro · ?autodrive=1 at 4 s, headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (UD-IQ3_XXS, 24 GB Mac)</h3>
+              <p class="note">Splash 1.8.2 on a 24 GB MacBook Pro with the GPU limit raised, thinking high, 128K context · Pi 1.8.0, no runner</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 526 s with 23 requests and 46,275 output tokens, without compacting; the model drove its page with its own headless Chrome scripts and read 8 screenshots. All seven checklist items pass: the automatic lap closes in about 31 s over both bridges without touching the water or reversing, the banks stop the car at the quay edge and the four monuments are in place. The lap runs at a median 120 fps. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-qwen4-35b-a3b-udiq3xxs-splash-v182-pi-high-24gb/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb-gameplay.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A red car with a pale blue cabin crossing a grey bridge with lane markings and low parapets, the teal river on both sides and a mill with a dark water wheel on the far bank at right, houses with red roofs and round trees along the north bank; the autopilot notice at top and the controls panel at bottom left.">
+              <figcaption>Córdoba Ribera Loop · Qwen4-35B-A3B STQ 3 bpw + Sushi 1.9.3 + Pi on a 24 GB MacBook Pro · automatic lap started on the Roman bridge with the build&#x27;s own start parameters, at 12 s, headless capture of the file the run wrote at 1600×900</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">16 December 2026</p>
+              <h3>Qwen4-35B-A3B (Sushi STQ 3 bpw, 24 GB Mac)</h3>
+              <p class="note">Sushi 1.9.3 with the pack&#x27;s MTP head on a 24 GB MacBook Pro with the GPU limit raised, thinking high, 80K context · Pi 1.8.0, no runner</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 537 s with 32 requests and 43,176 output tokens, without compacting; the model drove its page in Chrome and read 13 screenshots. Six of seven checklist items pass. The automatic lap fails from the start: it picks the waypoint nearest the car, which on the closed loop is the finish line, so ?autodrive=1 reports the lap complete at once and the car never moves. Started on the bridge with the build&#x27;s own parameters, the same lap closes in about 21 s. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
           <article class="compare__item">
