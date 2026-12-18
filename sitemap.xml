@@ -595,6 +595,12 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/digger-3d-lfm3-vl-2b-lmstudio-tenaz/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/digger-3d-qwen4-35b-a3b-udiq3xxs-splash-tenaz-0110-pi-24gb/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/digger-3d-qwen4-35b-a3b-udiq3xxs-splash-tenaz-0110-pi-fixes-24gb/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/digger-3d-splash-v140-q2-64k/</loc>
   </url>
   <url>
