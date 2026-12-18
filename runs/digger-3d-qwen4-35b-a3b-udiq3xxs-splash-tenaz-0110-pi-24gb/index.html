@@ -46,15 +46,18 @@
     </div>
     <main class="shell" id="main" tabindex="-1">
       <article class="sheet">
-        <div class="run-intro run-intro--text">
+        <div class="run-intro">
           <header class="sheet__head">
             <p class="label">17 December 2026 · Agentic game · isometric 3D</p>
             <h1 class="display sheet__title" id="page-title">Digger 3D · Qwen4-35B-A3B UD-IQ3_XXS · Splash · Tenaz 0.11.0 + Pi · operator-written plan · 24 GB Mac</h1>
             <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
             <p class="lede">Tenaz ended COMPLETE after 5 h 39 min of active work (13 h 43 min wall, with an 8 h 4 min operator pause), 67 sessions and 29 operator-written task cards, all done, with 94 model-written checks passing. T019 passed at its third attempt; the other 28 tasks and the final review were accepted first time. The simulation plays: digging, emeralds, Nobbins from the portal, death with a level reset. But the shipped build is hard to play: the title screen stays over the board after Enter, the board fills under half the screen, and in HIGH quality (the default) Digger&#x27;s headlamp and bloom turn it into a white glow.</p>
-            <div class="actions"><a href="../../challenges/digger-3d/">Compare attempts <span aria-hidden="true">→</span></a><a class="action--quiet" href="#inference">Measurements <span aria-hidden="true">↓</span></a></div>
+            <div class="actions"><a href="../../demos/digger-3d-qwen4-35b-a3b-udiq3xxs-splash-tenaz-0110-pi-24gb/">Play build <span aria-hidden="true">↗</span></a><a href="../../challenges/digger-3d/">Compare attempts <span aria-hidden="true">→</span></a><a class="action--quiet" href="#inference">Measurements <span aria-hidden="true">↓</span></a></div>
           </header>
-
+        <figure class="capture capture--wide">
+          <img src="../../assets/screenshots/digger-3d-qwen4-35b-a3b-udiq3xxs-splash-tenaz-0110-pi-24gb-gameplay.jpg" width="1280" height="800" fetchpriority="high" decoding="async" alt="The first Digger 3D build 0.5 s after Enter: the title DIGGER 3D, Underground Arcade, the controls list, the quality toggles and the seed still drawn over a small, dark isometric board, with a bright glow where Digger stands and the HUD at the top showing score 0, level 1 and three lives.">
+          <figcaption>Digger 3D · Qwen4-35B-A3B UD-IQ3_XXS + Splash + Tenaz 0.11.0 + Pi on a 24 GB MacBook Pro · first build, commit 3821e97 · headless capture at 1280×800, 0.5 s after Enter</figcaption>
+        </figure>
         </div>
         <div class="sheet-body">
           <section class="checks" id="verification" aria-labelledby="checks-title">
@@ -68,7 +71,7 @@
 <li>Played after the run in headless Chrome at 1280x800 (SwiftShader, whose 25 fps says nothing about real GPUs): title and attract board, Enter, driving, digging, an emerald (+25), Nobbins from the portal, death with the level reset (lives 3 to 2), the debug overlay with grid view, and no console errors or warnings.</li>
 <li>Faults in play: (1) the title screen (title, controls, toggles, seed) stays over the board after Enter: Screens has no way to hide the title and App.startGame() never does; the run&#x27;s own T021 check asked for the HUD to appear, not for the title to go. (2) In HIGH quality, the default, Digger is a white glow: its headlamp lights its own hull at close range and the bloom pass blows it out (4.6% near-white pixels around it; 1% in LOW, where the yellow machine is visible). (3) The board fills only 43% x 56% of the screen and the scene is dark (mean board luminance 54 of 255).</li>
 <li>Not checked in live play: a bag falling on an enemy, a 2-row bag break, killing with the bolt, the cherry and bonus mode, level completion and game over in normal play; the run&#x27;s own checks and in-game self-tests cover them.</li>
-<li>No build of this run is published; the follow-up fix run (18 December) has the screen recording.</li></ul>
+<li>Public artifact: `vite build --base ./` of the final commit 3821e97 (tenaz: final review 1), made after the run from the project folder the operator copied over, with its own node_modules; the run left no dist of its own to compare with. Three.js 0.187.0 is bundled; its MIT licence is published with the build. Screenshot: a headless Chrome capture of that build at 1280x800, 0.5 s after Enter, showing the title still over the dark board and the glow around Digger; no console messages.</li></ul>
             <div class="limits"><h3>Limits of this evidence</h3><p>Completion is the runner outcome on an operator-written plan, so this run measures how well the model builds and reviews from detailed cards, not how well it plans; unlike the earlier Tenaz Digger 3D attempts, the local model did not plan. Run on the 24 GB MacBook Pro, which was memory-bound: pressure reached warning in 210 of 808 samples and critical once, 11.7 GiB were swapped in, and the operator used the machine at times. The server memory Tenaz sampled (0.35 GiB at most) was not the process holding the model, so it is left out. No per-request records are published: the engine logs stayed on the machine that ran it. Splash&#x27;s version and launch flags were not recorded. One run.</p></div>
           </section>
           <section class="band">
