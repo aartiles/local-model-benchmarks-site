@@ -42,7 +42,7 @@
         <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true"></span>Local Model Benchmarks</a>
         <nav aria-label="Main"><a href="../../runs/">Runs</a><a href="../../challenges/" aria-current="page">Challenges</a><a href="../../demos/">Builds</a><a href="../../prompts/">Prompts</a><a href="../../method/">Method</a><a class="nav-external" href="https://github.com/aartiles/tenaz">Tenaz ↗</a></nav>
       </header>
-      <p class="dateline label"><span>Local test machines: Apple M5 Pro · 64 GB and 24 GB unified memory</span><span>Run window 29 September — 18 December 2026</span><span>146 recorded runs</span></p>
+      <p class="dateline label"><span>Local test machines: Apple M5 Pro · 64 GB and 24 GB unified memory</span><span>Run window 29 September — 19 December 2026</span><span>148 recorded runs</span></p>
     </div>
     <main class="shell" id="main" tabindex="-1">
       <header class="sheet__head">
@@ -50,14 +50,14 @@
         <h1 class="display sheet__title">Córdoba Ribera Loop</h1>
         <p class="lede">A one-shot brief for a three.js driving game: one lap of the Guadalquivir in Córdoba, out over the Puente Romano and back over the Puente de Miraflores, past the Calahorra, the Puerta del Puente and the river mills. Level 1 of 3: the prompt only, from memory, with no map data or assets. One Pi session per local run, no runner. Cloud baselines use one-shot sessions in Claude Code or Codex CLI. The model never sees the fixed checklist.</p>
         <div class="actions">
-          <a href="#runs">Compare 16 attempts <span aria-hidden="true">&darr;</span></a>
+          <a href="#runs">Compare 17 attempts <span aria-hidden="true">&darr;</span></a>
           <a href="../../prompts/cordoba-ribera/">Task prompt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </header>
 
       <section class="band band--quiet" id="runs" aria-labelledby="runs-title">
         <header class="band__head">
-          <p class="label">16 recorded attempts</p>
+          <p class="label">17 recorded attempts</p>
           <h2 class="h-section" id="runs-title">The builds, side by side</h2>
         </header>
         <div class="compare compare--attempts">
@@ -211,6 +211,25 @@
               <a href="../../demos/cordoba-ribera-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb/">Play the build <span aria-hidden="true">&#8599;</span></a>
 
               <a class="action--quiet" href="../../runs/cordoba-ribera-qwen4-35b-a3b-stq3bpw-sushi-v193-pi-high-24gb/">Run sheet <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="compare__item">
+            <figure class="capture capture--inline">
+              <img src="../../assets/screenshots/cordoba-ribera-nemochonk-nano-95b-a7b-sushi-v1110-pi-medium-gameplay.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A red car under a pale stone arch at the start, facing south along the dark deck of the Roman bridge between low pale walls over a blue river with reeds; at the far end a crenellated brown tower and a sign reading Puente Romano · 16 arches, and on the south bank rows of cream plastered houses with terracotta roofs, round trees and palms; the HUD reads A riverside drive, Córdoba, Guadalquivir · one anticlockwise lap at top left, Manual drive, Puerta del Puente at top right, the controls at bottom left and 0 km/h at bottom right">
+              <figcaption>Córdoba Ribera Loop · NemoChonk-Nano-95B-A7B + Sushi 1.11.0 + Pi 1.10.0, thinking medium, temperature 1.0 · the start under the Puerta del Puente, the Calahorra across the Roman bridge · capture of the archived build at 1280×720 in the desktop app&#x27;s browser</figcaption>
+            </figure>
+
+            <header class="compare__head">
+              <p class="label">19 December 2026</p>
+              <h3>NemoChonk-Nano-95B-A7B (beamster preview pack, SSD-streamed)</h3>
+              <p class="note">Sushi 1.11.0 test build as Raycast starts it, thinking medium sent as high, temperature 1.0 (the engine&#x27;s default), 128K context · Pi 1.10.0, no runner</p>
+            </header>
+            <div class="record-tag"><span class="mark">Session completed</span> <span class="mark">Local run</span></div>
+            <p class="compare__summary">Completed in 29 min with 46 requests and 58,229 output tokens, without compacting; after two long planning replies one reply wrote the page 13 min in, and the model read 19 screenshots of its own page. All seven checklist items pass, river blocking by reading the code: a river with reed islands, a Roman bridge with sixteen arches and a sign that says so, the Puerta del Puente as an arch over the start, a crenellated Calahorra, a Miraflores with lamps, both mills with turning wheels on the north bank, Martos just east of Miraflores, and a long arcaded Mezquita with a bell tower. The automatic lap follows a fixed curve and closes in 30.1 s; only the river stops the car, so it drives through buildings and the gate. The map is the right way round. Frame rate not measured. The operator judged it quite good: not at the level of the DeepSeek run, but comparable with the Qwen runs, and very good for a model of its size. The page loads three.js from a CDN, so it needs an internet connection.</p>
+            <div class="actions compare__actions">
+              <a href="../../demos/cordoba-ribera-nemochonk-nano-95b-a7b-sushi-v1110-pi-medium/">Play the build <span aria-hidden="true">&#8599;</span></a>
+
+              <a class="action--quiet" href="../../runs/cordoba-ribera-nemochonk-nano-95b-a7b-sushi-v1110-pi-medium/">Run sheet <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
           <article class="compare__item">

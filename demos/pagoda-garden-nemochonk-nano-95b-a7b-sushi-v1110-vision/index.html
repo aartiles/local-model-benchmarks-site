@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxel Pagoda Garden playable local model build · Local Model Benchmarks</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f7f1df;
+    --muted: #c4c9c7;
+    --glass: rgba(12, 22, 32, .58);
+    --line: rgba(255, 255, 255, .17);
+    --accent: #f3c873;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background: #101c29;
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #scene.dragging { cursor: grabbing; }
+  .hud { position: fixed; inset: 0; pointer-events: none; }
+  .header {
+    position: absolute; top: 34px; left: 38px; max-width: 390px;
+    text-shadow: 0 2px 18px rgba(0,0,0,.25);
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 13px;
+    color: rgba(255,255,255,.76); font-size: 10px; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase;
+  }
+  .eyebrow:before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 14px var(--accent);
+  }
+  h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4.2vw, 62px); font-weight: 400; line-height: .98;
+    letter-spacing: -.045em;
+  }
+  h1 em { color: var(--accent); font-weight: 400; }
+  .subtitle {
+    margin: 16px 0 0; max-width: 300px; color: rgba(255,255,255,.72);
+    font-size: 12px; line-height: 1.65; letter-spacing: .025em;
+  }
+  .theme-switch {
+    pointer-events: auto; position: absolute; top: 34px; right: 38px;
+    display: flex; gap: 5px; padding: 5px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--glass); backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+  }
+  .theme-switch button {
+    border: 0; border-radius: 999px; padding: 9px 13px; color: rgba(255,255,255,.67);
+    background: transparent; font: inherit; font-size: 10px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: .2s ease;
+  }
+  .theme-switch button:hover { color: white; background: rgba(255,255,255,.1); }
+  .theme-switch button.active { color: #25302f; background: var(--accent); box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .controls {
+    pointer-events: auto; position: absolute; left: 50%; bottom: 30px;
+    transform: translateX(-50%); display: flex; align-items: center; gap: 7px;
+    padding: 7px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--glass); backdrop-filter: blur(14px); box-shadow: 0 10px 35px rgba(0,0,0,.18);
+    white-space: nowrap;
+  }
+  .controls button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px;
+    color: rgba(255,255,255,.82); background: transparent; font: inherit;
+    font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+  }
+  .controls button:hover { background: rgba(255,255,255,.11); color: white; }
+  .controls button.active { color: var(--accent); border-color: rgba(243,200,115,.35); background: rgba(243,200,115,.08); }
+  .controls .icon { font-size: 16px; font-weight: 400; line-height: 1; }
+  .controls .divider { width: 1px; height: 22px; margin: 0 3px; background: var(--line); }
+  .hint {
+    position: absolute; left: 38px; bottom: 35px; color: rgba(255,255,255,.54);
+    font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase;
+  }
+  .hint b { color: rgba(255,255,255,.82); font-weight: 700; }
+  .counter {
+    position: absolute; right: 38px; bottom: 35px; text-align: right;
+    color: rgba(255,255,255,.48); font-size: 9px; line-height: 1.7;
+    letter-spacing: .13em; text-transform: uppercase;
+  }
+  .counter strong { display: block; color: rgba(255,255,255,.78); font-size: 11px; font-weight: 600; }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 160px rgba(3,10,20,.18); }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .hint { bottom: 91px; }
+  }
+  @media (max-width: 760px) {
+    .header { top: 23px; left: 22px; }
+    .subtitle { display: none; }
+    .theme-switch { top: auto; right: 18px; bottom: 91px; }
+    .theme-switch button { padding: 8px 10px; font-size: 9px; }
+    .controls { bottom: 20px; max-width: calc(100% - 28px); gap: 2px; padding: 5px; }
+    .controls button { padding: 0 8px; font-size: 9px; }
+    .controls button .label { display: none; }
+    .controls .icon { font-size: 18px; }
+    .hint { left: 22px; bottom: 137px; font-size: 8px; }
+    .counter { display: none; }
+    h1 { font-size: 39px; }
+  }
+</style>
+    <!-- Site metadata:start -->
+    <link rel="canonical" href="https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-nemochonk-nano-95b-a7b-sushi-v1110-vision/">
+    <meta name="author" content="@aartiles24">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Play the Voxel Pagoda Garden build generated by a local model coding run. See the benchmark archive for configuration, recorded checks and limitations.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Local Model Benchmarks">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://aartiles.github.io/local-model-benchmarks-site/demos/pagoda-garden-nemochonk-nano-95b-a7b-sushi-v1110-vision/">
+    <meta property="og:title" content="Voxel Pagoda Garden playable local model build · Local Model Benchmarks">
+    <meta property="og:description" content="Play the Voxel Pagoda Garden build generated by a local model coding run. See the benchmark archive for configuration, recorded checks and limitations.">
+    <meta property="og:image" content="https://aartiles.github.io/local-model-benchmarks-site/assets/social/local-model-benchmarks-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Local Model Benchmarks: Apple M5 Pro, 64 GB. Agentic coding tests, playable builds and recorded measurements. By @aartiles24.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@aartiles24">
+    <meta name="twitter:creator" content="@aartiles24">
+    <meta name="twitter:title" content="Voxel Pagoda Garden playable local model build · Local Model Benchmarks">
+    <meta name="twitter:description" content="Play the Voxel Pagoda Garden build generated by a local model coding run. See the benchmark archive for configuration, recorded checks and limitations.">
+    <meta name="twitter:image" content="https://aartiles.github.io/local-model-benchmarks-site/assets/social/local-model-benchmarks-card.jpg">
+    <meta name="twitter:image:alt" content="Local Model Benchmarks: Apple M5 Pro, 64 GB. Agentic coding tests, playable builds and recorded measurements. By @aartiles24.">
+    <!-- Site metadata:end -->
+  </head>
+<body>
+<canvas id="scene" aria-label="Interactive voxel art scene of a pagoda in a colorful garden"></canvas>
+<div class="hud">
+  <div class="vignette"></div>
+  <header class="header">
+    <div class="eyebrow">Procedural voxel diorama</div>
+    <h1>Pagoda <em>Garden</em></h1>
+    <p class="subtitle">A tiny world of vermilion roofs, cherry blossoms, quiet water, and wandering light.</p>
+  </header>
+  <div class="theme-switch" aria-label="Lighting theme">
+    <button data-theme="dawn">Dawn</button>
+    <button data-theme="sunset" class="active">Sunset</button>
+    <button data-theme="night">Moonlight</button>
+  </div>
+  <div class="controls">
+    <button id="orbit" class="active" title="Toggle automatic orbit"><span class="icon">↻</span><span class="label">Auto orbit</span></button>
+    <button id="reset" title="Reset camera"><span class="icon">⌂</span><span class="label">Reset view</span></button>
+    <div class="divider"></div>
+    <button id="pause" title="Pause or resume animation"><span class="icon">Ⅱ</span><span class="label">Pause</span></button>
+  </div>
+  <div class="hint"><b>Drag</b> to orbit &nbsp;·&nbsp; <b>Scroll</b> to zoom &nbsp;·&nbsp; <b>Space</b> to pause</div>
+  <div class="counter"><strong id="cubeCount">Building a little world…</strong>hand-placed voxels · living details</div>
+</div>
+<script>
+(() => {
+  'use strict';
+
+  // A small, dependency-free orthographic voxel renderer. Every visible object
+  // is made from axis-aligned boxes; the camera can orbit around the diorama.
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let seed = 0x5eed1234;
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function hash(x, y, z = 0) {
+    let n = (x * 374761393 + y * 668265263 + z * 2147483647) | 0;
+    n = (n ^ (n >>> 13)) * 1274126177;
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  }
+  const rgbCache = new Map();
+  function rgb(hex) {
+    if (rgbCache.has(hex)) return rgbCache.get(hex);
+    const value = parseInt(hex.slice(1), 16);
+    const out = [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+    rgbCache.set(hex, out);
+    return out;
+  }
+  const shadeCache = new Map();
+  function shaded(hex, factor, themeName) {
+    if (hex[0] !== '#') return hex;
+    const key = hex + '|' + factor.toFixed(2) + '|' + themeName;
+    if (shadeCache.has(key)) return shadeCache.get(key);
+    const c = rgb(hex);
+    const brightness = themes[themeName].brightness;
+    const tint = themes[themeName].tint;
+    const amount = themes[themeName].tintAmount;
+    const out = c.map((v, i) => Math.round(clamp(v * factor * brightness * (1 - amount) + tint[i] * amount, 0, 255)));
+    const result = `rgb(${out[0]},${out[1]},${out[2]})`;
+    shadeCache.set(key, result);
+    return result;
+  }
+
+  const themes = {
+    dawn: {
+      skyTop: '#78b9c9', skyBottom: '#f5d6a7', brightness: 1.02,
+      tint: [255, 224, 177], tintAmount: .035, sun: '#fff0b0', stars: 0
+    },
+    sunset: {
+      skyTop: '#5c6f91', skyBottom: '#eda178', brightness: .96,
+      tint: [255, 178, 126], tintAmount: .035, sun: '#ffd18a', stars: .12
+    },
+    night: {
+      skyTop: '#071527', skyBottom: '#213b52', brightness: .68,
+      tint: [38, 70, 112], tintAmount: .10, sun: '#d9e8ff', stars: 1
+    }
+  };
+
+  const staticBoxes = [];
+  const staticFaces = [];
+  const glows = [];
+  const pathCells = new Set();
+  const keyOf = (x, y) => x + ',' + y;
+  const pond = (x, y) => {
+    const dx = (x - 9) / 4.25, dy = (y + 6) / 3.15;
+    return dx * dx + dy * dy < 1;
+  };
+
+  function makeBox(x, y, z, w, d, h, color, options = {}) {
+    const c = typeof color === 'string' ? { top: color, side: color } : color;
+    const side = c.side || c.top;
+    const xColor = c.x || side, yColor = c.y || side;
+    const bottom = c.bottom || side;
+    const b = {
+      x, y, z, w, d, h,
+      alpha: options.alpha === undefined ? 1 : options.alpha,
+      stroke: options.stroke === undefined ? 'rgba(19,29,35,.16)' : options.stroke,
+      lineWidth: options.lineWidth || .65,
+      faces: [
+        { n: [1, 0, 0],  v: [[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], c: xColor, f: .80 },
+        { n: [-1,0, 0], v: [[x,y+d,z],[x,y,z],[x,y,z+h],[x,y+d,z+h]], c: xColor, f: .66 },
+        { n: [0, 1, 0], v: [[x+w,y+d,z],[x,y+d,z],[x,y+d,z+h],[x+w,y+d,z+h]], c: yColor, f: .73 },
+        { n: [0,-1, 0], v: [[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], c: yColor, f: .91 },
+        { n: [0, 0, 1], v: [[x,y+d,z+h],[x+w,y+d,z+h],[x+w,y,z+h],[x,y,z+h]], c: c.top, f: 1.12 },
+        { n: [0, 0,-1], v: [[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]], c: bottom, f: .48 }
+      ]
+    };
+    if (options.noTop) b.faces = b.faces.filter(f => f.n[2] !== 1);
+    if (options.noBottom) b.faces = b.faces.filter(f => f.n[2] !== -1);
+    staticBoxes.push(b);
+    return b;
+  }
+
+  function quad(points, color, options = {}) {
+    const b = {
+      alpha: options.alpha === undefined ? 1 : options.alpha,
+      stroke: options.stroke || 'transparent', lineWidth: options.lineWidth || 0,
+      faces: [{ n: options.normal || [0,0,1], v: points, c: color, f: options.factor || 1 }]
+    };
+    staticBoxes.push(b);
+    return b;
+  }
+
+  function beam(a, b, color, size = .4) {
+    const length = Math.hypot(b[0]-a[0], b[1]-a[1], b[2]-a[2]);
+    const steps = Math.max(1, Math.ceil(length / (size * .72)));
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t), z = lerp(a[2], b[2], t);
+      makeBox(x-size/2, y-size/2, z-size/2, size, size, size, color, { stroke: 'rgba(20,25,30,.10)' });
+    }
+  }
+
+  function shadow(cx, cy, rx, ry, alpha = .16) {
+    // Nested translucent silhouettes make a soft contact shadow without
+    // relying on blur filters (which are expensive during an orbit).
+    for (let layer = 0; layer < 3; layer++) {
+      const points = [], scale = 1 - layer * .22;
+      for (let i = 0; i < 12; i++) {
+        const a = i / 12 * TAU;
+        points.push([cx + Math.cos(a) * rx * scale, cy + Math.sin(a) * ry * scale, .026 + layer * .002]);
+      }
+      quad(points, '#173d38', { alpha: alpha * .34, stroke: 'transparent' });
+    }
+  }
+
+  function cluster(cx, cy, cz, rx, ry, rz, palette, density = .78, size = .64) {
+    const r = Math.max(rx, ry, rz);
+    const steps = Math.ceil(r / size);
+    for (let ix = -steps; ix <= steps; ix++) {
+      for (let iy = -steps; iy <= steps; iy++) {
+        for (let iz = -steps; iz <= steps; iz++) {
+          const x = ix * size, y = iy * size, z = iz * size;
+          const dist = (x*x)/(rx*rx) + (y*y)/(ry*ry) + (z*z)/(rz*rz);
+          if (dist < 1 && random() < density) {
+            const color = palette[Math.floor(random() * palette.length)];
+            makeBox(cx+x-size/2, cy+y-size/2, cz+z-size/2, size, size, size * .88, color,
+              { stroke: 'rgba(30,35,40,.10)', lineWidth: .45 });
+          }
+        }
+      }
+    }
+  }
+
+  // --- The floating island -------------------------------------------------
+  for (let x = -17; x <= 17; x++) {
+    for (let y = -17; y <= 17; y++) {
+      if (Math.max(Math.abs(x), Math.abs(y)) > 16 || Math.abs(x) + Math.abs(y) > 27) continue;
+      const n = hash(x, y);
+      const isPond = pond(x, y);
+      const grass = isPond ? '#426b64' : n > .78 ? '#8fbe68' : n > .40 ? '#78aa61' : '#6b9e5b';
+      makeBox(x-.5, y-.5, -1, 1, 1, 1, {
+        top: grass, side: n > .5 ? '#79654b' : '#6c5b46', bottom: '#4b4b43'
+      }, { stroke: 'rgba(35,48,39,.13)', lineWidth: .45 });
+      if (Math.max(Math.abs(x), Math.abs(y)) >= 15 || Math.abs(x)+Math.abs(y) >= 25) {
+        makeBox(x-.46, y-.46, -1.38, .92, .92, .38, {
+          top: '#65716a', side: n > .5 ? '#596760' : '#4c5b58', bottom: '#36454a'
+        }, { stroke: 'rgba(20,30,38,.18)' });
+      }
+    }
+  }
+  // A few staggered stones make the underside feel like a floating island.
+  for (let i = 0; i < 22; i++) {
+    const a = random() * TAU, r = 11 + random() * 5;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    makeBox(x, y, -1.75 - random() * .45, .7 + random(), .7 + random(), .5 + random() * .7,
+      { top: '#53615b', side: '#3e4d4d', bottom: '#2c3b42' });
+  }
+
+  // --- Paths and the koi pond ---------------------------------------------
+  function pathLine(a, b) {
+    const distance = Math.hypot(b[0]-a[0], b[1]-a[1]);
+    const steps = Math.ceil(distance * 2);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      pathCells.add(keyOf(Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t))));
+    }
+  }
+  pathLine([-2,-5], [-3,-8]); pathLine([-3,-8], [-6,-10]);
+  pathLine([-6,-10], [-9,-13]); pathLine([-9,-13], [-12,-13]);
+  pathLine([-3,-8], [1,-10]); pathLine([1,-10], [6,-10]);
+  pathLine([6,-10], [8,-10]);
+  for (const k of pathCells) {
+    const [x,y] = k.split(',').map(Number);
+    if (pond(x,y)) continue;
+    const n = hash(x,y,4);
+    makeBox(x-.43, y-.43, .015, .86, .86, .075, {
+      top: n > .5 ? '#c2b99c' : '#aaa88f', side: '#777c70'
+    }, { stroke: 'rgba(50,55,50,.18)', lineWidth: .5 });
+  }
+
+  for (let x = 4; x <= 14; x++) {
+    for (let y = -10; y <= -2; y++) {
+      if (!pond(x,y)) continue;
+      const n = hash(x,y,8);
+      makeBox(x-.5, y-.5, .025, 1, 1, .12, {
+        top: n > .72 ? '#62b9b4' : n > .35 ? '#3d9ca8' : '#348b9d', side: '#286878'
+      }, { stroke: 'rgba(26,90,110,.12)', lineWidth: .4 });
+    }
+  }
+  // Pond edge stones.
+  for (let x = 3; x <= 15; x++) {
+    for (let y = -11; y <= -1; y++) {
+      if (pond(x,y)) continue;
+      let near = false;
+      for (let dx=-1; dx<=1; dx++) for (let dy=-1; dy<=1; dy++) if (pond(x+dx,y+dy)) near = true;
+      if (near && hash(x,y,11) > .34) {
+        const s = .55 + hash(x,y,12) * .5;
+        makeBox(x-.5, y-.5, 0, s, s, .35 + hash(x,y,13)*.35,
+          { top: '#a7aaa0', side: '#717d78', bottom: '#596a68' });
+      }
+    }
+  }
+  // Lily pads and tiny blossoms.
+  const lilyPads = [[6,-6],[7,-4],[11,-7],[12,-5],[9,-8],[10,-3],[5,-7]];
+  lilyPads.forEach(([x,y], i) => {
+    makeBox(x-.35, y-.35, .16, .7, .7, .07, i % 2 ? '#74b86b' : '#8bc47a', { stroke: 'transparent' });
+    if (i % 2 === 0) makeBox(x-.12, y-.12, .23, .24, .24, .13, i % 4 ? '#f5b6c8' : '#fff0cf', { stroke: 'transparent' });
+  });
+  // A little rocky waterfall on the far side of the pond.
+  // The cliff is built from offset stones, with the water on its camera-facing
+  // front edge so the cascade remains visible while orbiting.
+  makeBox(13.5, -8.2, 0, 1.35, 1.35, 2.55, { top: '#92a29a', side: '#64766f', bottom: '#4c625f' });
+  makeBox(14.35, -7.15, 0, 1.05, 1.75, 3.15, { top: '#a2aea0', side: '#6d7d72', bottom: '#506660' });
+  makeBox(13.55, -5.35, 0, 1.0, 1.15, 2.05, { top: '#899b91', side: '#5c716b', bottom: '#49615f' });
+  makeBox(14.0, -7.95, 2.55, .75, .65, .45, { top: '#b0b8a7', side: '#71847a' });
+  makeBox(13.65, -7.55, 3.0, 1.35, 1.2, .18, { top: '#79c9c2', side: '#3c8e9a' });
+  for (let i = 0; i < 7; i++) {
+    makeBox(13.72, -8.43, .18 + i * .39, 1.0, .24, .43,
+      i % 2 ? '#80d4ca' : '#4fb5b7', { stroke: 'rgba(220,255,240,.18)', lineWidth: .4 });
+  }
+  // A bright little channel carries the waterfall into the pond.
+  for (let i = 0; i < 6; i++) {
+    const t = i / 5;
+    makeBox(lerp(13.7,11.7,t)-.28,lerp(-8.55,-7.25,t)-.28,.15,.56,.56,.10,
+      i % 2 ? '#67c7c1' : '#8ad8ca', { stroke: 'transparent' });
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = random() * TAU, r = .3 + random() * 1.1;
+    makeBox(13.7 + Math.cos(a)*r, -8.35 + Math.sin(a)*r, .18 + random()*.18,
+      .18 + random()*.18, .18 + random()*.18, .12, '#b5eee0', { stroke: 'transparent' });
+  }
+
+  // --- Arched wooden bridge ------------------------------------------------
+  const bridgeZ = i => .25 + Math.sin(i / 8 * Math.PI) * .9;
+  for (let i = 0; i <= 8; i++) {
+    const y = -10 + i;
+    makeBox(7.15, y-.5, bridgeZ(i), 1.7, 1.02, .18,
+      { top: i % 2 ? '#b87545' : '#c48850', side: '#76503c' });
+  }
+  for (const x of [7.02, 8.78]) {
+    for (let i = 0; i <= 8; i += 2) {
+      const y = -10 + i, z = bridgeZ(i);
+      makeBox(x-.12, y-.12, z+.12, .24, .24, 1.05, '#a84439');
+      makeBox(x-.16, y-.16, z+1.12, .32, .32, .16, '#e1b45c');
+    }
+    for (let i = 0; i < 8; i++) {
+      beam([x, -10+i, bridgeZ(i)+1.02], [x, -10+i+1, bridgeZ(i+1)+1.02], '#c65b43', .16);
+    }
+  }
+  makeBox(7.55, -10.4, -.05, .9, .5, .4, '#66716a');
+  makeBox(7.55, -1.6, -.05, .9, .5, .4, '#66716a');
+
+  // --- Pagoda --------------------------------------------------------------
+  const pcx = -2, pcy = 2;
+  shadow(pcx+1, pcy+1, 7.2, 6.2, .19);
+  makeBox(pcx-5.5, pcy-5.5, .04, 11, 11, .42,
+    { top: '#b7b39b', side: '#7c8175', bottom: '#626e68' }, { noTop: true, noBottom: true });
+  // Stone platform tiles and a broad front staircase.
+  for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) {
+    makeBox(pcx+x-.47, pcy+y-.47, .46, .94, .94, .07,
+      { top: hash(x,y,20) > .5 ? '#c9c2a7' : '#aaa991', side: '#8b9180' }, { stroke: 'rgba(70,75,65,.12)', lineWidth: .4 });
+  }
+  for (let i = 0; i < 4; i++) {
+    makeBox(pcx-2, pcy-7+i, .04+i*.10, 4, 1, .12+i*.10,
+      { top: '#c5bea4', side: '#828777' });
+  }
+
+  const roofPalettes = [
+    ['#2f6f78','#3c8588','#24616e','#4b9290'],
+    ['#376f7b','#478b91','#2a5e70','#559b98'],
+    ['#3c7480','#4b9295','#2e6272','#62a5a0']
+  ];
+  function pagodaRoof(cx, cy, base, size, story) {
+    const half = (size - 1) / 2;
+    const palette = roofPalettes[story % roofPalettes.length];
+    // Dark underside gives the broad eaves a crisp silhouette.
+    makeBox(cx-half-.5, cy-half-.5, base-.13, size, size, .18,
+      { top: '#244c58', side: '#203f4c', bottom: '#1d3542' }, { noTop: true, noBottom: true });
+    for (let dx = -half; dx <= half; dx++) {
+      for (let dy = -half; dy <= half; dy++) {
+        const d = Math.max(Math.abs(dx), Math.abs(dy));
+        const z = base + (half - d) * .30;
+        const n = hash(dx + story*13, dy, story);
+        const color = palette[Math.floor(n * palette.length)];
+        makeBox(cx+dx-.5, cy+dy-.5, z, 1, 1, .30,
+          { top: color, side: '#285768', bottom: '#203f4c' },
+          { stroke: 'rgba(17,40,55,.18)', lineWidth: .5 });
+        // Raised diagonal ridges and little tile caps.
+        if (Math.abs(dx) === Math.abs(dy) && d > 0) {
+          makeBox(cx+dx-.43, cy+dy-.43, z+.30, .86, .86, .10,
+            { top: '#70aaa0', side: '#34717a' }, { stroke: 'transparent' });
+        }
+        if (d === half && (dx + dy + story) % 3 === 0) {
+          makeBox(cx+dx-.44, cy+dy-.44, z+.30, .88, .88, .09,
+            { top: '#8ab5a4', side: '#3b7280' }, { stroke: 'transparent' });
+        }
+      }
+    }
+    // Upturned corner caps and hanging vermilion lanterns.
+    for (const sx of [-1,1]) for (const sy of [-1,1]) {
+      const x = cx + sx * half, y = cy + sy * half;
+      makeBox(x-.42, y-.42, base+.22, .84, .84, .28, { top: '#e1b85f', side: '#a77b3e' });
+      makeBox(x-.25, y-.25, base+.48, .5, .5, .22, { top: '#f2d17b', side: '#b78a42' });
+      makeBox(x-.18, y-.18, base-.62, .36, .36, .55, '#c74e3e');
+      makeBox(x-.23, y-.23, base-.68, .46, .46, .12, '#e6b85c');
+      glows.push({ p: [x,y,base-.35], color: '#ffbf68', radius: .75, strength: .22 });
+    }
+  }
+
+  function pagodaStory(cx, cy, base, half, wallTop, roofBase, roofSize, story) {
+    const wallH = wallTop - base;
+    const wood = story % 2 ? '#b84b3e' : '#c45440';
+    const darkWood = '#813b36';
+    // Floor and balcony.
+    makeBox(cx-half-.65, cy-half-.65, base, (half+.65)*2, (half+.65)*2, .24,
+      { top: '#d59a62', side: '#8b5540', bottom: '#633e37' });
+    // Wall masses; the front doorway is left open in the middle.
+    makeBox(cx-half, cy+half-.16, base+.24, half*2, .32, wallH-.24,
+      { top: darkWood, side: wood, bottom: darkWood });
+    makeBox(cx-half-.16, cy-half, .32+base, .32, half*2, wallH-.32,
+      { top: darkWood, side: wood, bottom: darkWood });
+    makeBox(cx+half-.16, cy-half, base+.32, .32, half*2, wallH-.32,
+      { top: darkWood, side: wood, bottom: darkWood });
+    const panelWidth = half - 1;
+    makeBox(cx-half, cy-half-.16, base+.24, panelWidth, .32, wallH-.24,
+      { top: darkWood, side: wood, bottom: darkWood });
+    makeBox(cx+1, cy-half-.16, base+.24, panelWidth, .32, wallH-.24,
+      { top: darkWood, side: wood, bottom: darkWood });
+    // Door and warm paper windows on the visible front.
+    makeBox(cx-1, cy-half-.25, base+.24, 2, .12, Math.min(2.15, wallH-.24), '#3c3440');
+    makeBox(cx-1.15, cy-half-.31, base+.24, .16, .12, Math.min(2.35, wallH-.24), '#e2b65e');
+    makeBox(cx+.99, cy-half-.31, base+.24, .16, .12, Math.min(2.35, wallH-.24), '#e2b65e');
+    makeBox(cx-1, cy-half-.31, base+2.25, 2, .12, .16, '#e2b65e');
+    const windowColor = story % 2 ? '#f1d39a' : '#e9c98e';
+    for (const side of [-1,1]) {
+      const x = cx + side * (half+.18);
+      for (const y of [-half*.52, half*.52]) {
+        makeBox(x-.035, cy+y-.65, base+1.0, .07, 1.3, 1.15, windowColor, { stroke: 'rgba(90,55,40,.25)' });
+        makeBox(x+side*.04-.025, cy+y-.07, base+1.0, .08, .14, 1.15, darkWood, { stroke: 'transparent' });
+        makeBox(x+side*.04-.025, cy+y-.65, base+1.52, .08, 1.3, .12, darkWood, { stroke: 'transparent' });
+      }
+    }
+    // Columns and their gold capitals.
+    for (const x of [-half, 0, half]) for (const y of [-half, half]) {
+      makeBox(cx+x-.23, cy+y-.23, base+.18, .46, .46, wallH+.12, darkWood);
+      makeBox(cx+x-.29, cy+y-.29, base+wallH-.02, .58, .58, .18, '#e0b45d');
+      makeBox(cx+x-.29, cy+y-.29, base+.20, .58, .58, .16, '#e0b45d');
+    }
+    // Horizontal beams and balcony rails.
+    makeBox(cx-half-.35, cy-half-.35, wallTop-.18, half*2+.7, .22, .22, '#e0b45d');
+    makeBox(cx-half-.35, cy+half+.13, wallTop-.18, half*2+.7, .22, .22, '#e0b45d');
+    makeBox(cx-half-.35, cy-half, wallTop-.18, .22, half*2, .22, '#e0b45d');
+    makeBox(cx+half+.13, cy-half, wallTop-.18, .22, half*2, .22, '#e0b45d');
+    const railZ = base + .48;
+    for (const y of [cy-half-.55, cy+half+.55]) {
+      makeBox(cx-half-.55, y-.07, railZ, half*2+1.1, .14, .14, '#d9a957');
+      for (let x = -half; x <= half; x++) makeBox(cx+x-.07, y-.07, railZ, .14, .14, .55, '#a94a3c');
+    }
+    pagodaRoof(cx, cy, roofBase, roofSize, story);
+  }
+
+  pagodaStory(pcx,pcy,.53,5,3.50,3.62,13,0);
+  pagodaStory(pcx,pcy,5.25,4,7.35,7.47,11,1);
+  pagodaStory(pcx,pcy,8.85,3,10.45,10.57,9,2);
+  pagodaStory(pcx,pcy,11.65,2,13.15,13.27,7,0);
+  pagodaStory(pcx,pcy,14.05,1,15.35,15.47,5,1);
+  // Finial: a stack of gold rings and a bright spire.
+  makeBox(pcx-.16,pcy-.16,16.00,.32,.32,3.00,'#d9a84e');
+  for (let i = 0; i < 4; i++) {
+    const s = 1.25 - i*.18;
+    makeBox(pcx-s/2,pcy-s/2,16.25+i*.45,s,s,.14,{ top: '#f3d37c', side: '#b78a43' });
+  }
+  makeBox(pcx-.38,pcy-.38,18.00,.76,.76,.76,{ top: '#ffe29a', side: '#c89a48' });
+  makeBox(pcx-.10,pcy-.10,18.70,.20,.20,1.00,'#f4cf73');
+  makeBox(pcx-.22,pcy-.22,19.60,.44,.44,.30,{ top: '#fff0ad', side: '#d2a34e' });
+  glows.push({ p: [pcx,pcy,18.40], color: '#ffd77e', radius: 1.4, strength: .34 });
+
+  // --- Trees ---------------------------------------------------------------
+  function cherryTree(cx, cy, s = 1) {
+    shadow(cx+.5, cy+.6, 3.6*s, 3.0*s, .17);
+    const brown = '#76503b', lightBrown = '#966047';
+    for (let i = 0; i < 7; i++) {
+      const dx = Math.sin(i*.8)*.12*s;
+      makeBox(cx+dx-.38*s, cy-.38*s, i*.62*s, .76*s, .76*s, .68*s,
+        { top: lightBrown, side: brown }, { stroke: 'rgba(45,30,25,.16)' });
+    }
+    for (const [dx,dy] of [[-1,-.2],[1,.2],[-.2,1],[.2,-1]]) {
+      beam([cx,cy,.25*s],[cx+dx*1.3*s,cy+dy*1.3*s,.25*s],brown,.42*s);
+    }
+    const ends = [
+      [-2.7,-1.0,5.2], [2.5,-1.5,5.6], [-1.8,2.4,5.7],
+      [2.2,2.0,5.3], [.2,.2,6.7], [-2.8,1.8,4.8]
+    ];
+    const pink = ['#f5a7bd','#ffc0ce','#e98eae','#ffd2d8','#d97fa5','#f7b5c5'];
+    ends.forEach(([dx,dy,dz], i) => {
+      const end = [cx+dx*s,cy+dy*s,dz*s];
+      beam([cx,cy,(2.5 + (i%2)*.6)*s],end,brown,.48*s);
+      const tip = [end[0]+dx*.35*s,end[1]+dy*.35*s,end[2]+.35*s];
+      beam(end,tip,lightBrown,.32*s);
+      cluster(end[0],end[1],end[2],1.55*s,1.45*s,1.25*s,pink,.76,.62*s);
+      // A few pale blossoms catch the light on the outside of the canopy.
+      for (let j = 0; j < 5; j++) {
+        const a = random()*TAU, r = (1.1+random()*.7)*s;
+        makeBox(end[0]+Math.cos(a)*r-.13*s,end[1]+Math.sin(a)*r-.13*s,end[2]+(random()-.5)*1.4*s,
+          .26*s,.26*s,.22*s,j%2?'#ffd5dc':'#f8b4c7',{stroke:'transparent'});
+      }
+    });
+    // Fallen petals around the roots.
+    for (let i = 0; i < 24; i++) {
+      const a = random()*TAU, r = (1+random()*3.2)*s;
+      const x = cx+Math.cos(a)*r, y = cy+Math.sin(a)*r;
+      if (!pond(Math.round(x),Math.round(y))) makeBox(x,y,.045,.18*s,.18*s,.06*s,
+        i%3?'#f2a5b9':'#ffd0d5',{stroke:'transparent'});
+    }
+  }
+
+  function leafyTree(cx, cy, s = 1) {
+    shadow(cx+.6,cy+.5,3.7*s,3.1*s,.17);
+    for (let i=0;i<8;i++) makeBox(cx-.38*s,cy-.38*s,i*.58*s,.76*s,.76*s,.64*s,
+      {top:'#9a6848',side:'#68513c'});
+    const ends = [[-2.4,-.8,5.0],[2.3,-1.1,5.4],[-1.4,2.2,5.5],[2.0,1.8,5.2],[0,0,6.5]];
+    const greens = ['#3f8557','#54a064','#6aad68','#2f7454','#82b86b'];
+    ends.forEach(([dx,dy,dz])=>{
+      const end=[cx+dx*s,cy+dy*s,dz*s];
+      beam([cx,cy,2.4*s],end,'#68513c',.48*s);
+      cluster(end[0],end[1],end[2],1.75*s,1.65*s,1.45*s,greens,.82,.65*s);
+    });
+  }
+
+  function pineTree(cx,cy,s=1) {
+    shadow(cx+.4,cy+.4,2.8*s,2.5*s,.16);
+    for(let i=0;i<9;i++) makeBox(cx-.3*s,cy-.3*s,i*.58*s,.6*s,.6*s,.64*s,{top:'#9a6848',side:'#65503d'});
+    const greens=['#285e50','#34775a','#438b61','#5b9d68'];
+    for(let layer=0;layer<5;layer++) {
+      const z=(1.7+layer*.85)*s, half=2-layer*.32;
+      for(let x=-Math.ceil(half);x<=Math.ceil(half);x++) for(let y=-Math.ceil(half);y<=Math.ceil(half);y++) {
+        if(Math.abs(x)+Math.abs(y)>half*1.55 || random()<.12) continue;
+        makeBox(cx+x*.58*s-.29*s,cy+y*.58*s-.29*s,z,.58*s,.58*s,.42*s,
+          greens[(layer+Math.abs(x)+Math.abs(y))%greens.length]);
+      }
+    }
+    makeBox(cx-.18*s,cy-.18*s,5.8*s,.36*s,.36*s,.7*s,'#4b8b5d');
+  }
+
+  cherryTree(-11,-5,.95);
+  cherryTree(-11,8,.82);
+  leafyTree(10,10,.9);
+  pineTree(12,5,.82);
+  // A small cherry sapling near the entrance.
+  cherryTree(-5,-12,.43);
+
+  // --- Garden furnishments -------------------------------------------------
+  function stoneLantern(x,y,s=1) {
+    const stone={top:'#b4b5a3',side:'#7d8980',bottom:'#5e716a'};
+    makeBox(x-.48*s,y-.48*s,0,.96*s,.96*s,.24*s,stone);
+    makeBox(x-.20*s,y-.20*s,.24*s,.40*s,.40*s,1.05*s,stone);
+    makeBox(x-.43*s,y-.43*s,1.25*s,.86*s,.86*s,.22*s,stone);
+    makeBox(x-.31*s,y-.31*s,1.47*s,.62*s,.62*s,.52*s,{top:'#ffe09a',side:'#d5a75c'});
+    makeBox(x-.57*s,y-.57*s,1.99*s,1.14*s,1.14*s,.18*s,{top:'#53645e',side:'#354e4d'});
+    makeBox(x-.10*s,y-.10*s,2.17*s,.20*s,.20*s,.25*s,'#d6b56a');
+    glows.push({p:[x,y,1.72*s],color:'#ffd27c',radius:.85*s,strength:.48});
+  }
+  [[-5,-9],[1,-10],[-7,-12],[4,-11],[13,-1],[-13,-1],[-4,11]].forEach(([x,y])=>stoneLantern(x,y,.8));
+
+  function torii(cx,cy) {
+    for(const x of [-1.5,1.5]) {
+      makeBox(cx+x-.18,cy-.18,0,.36,.36,3.0,{top:'#d66a4d',side:'#9e3e38'});
+      makeBox(cx+x-.25,cy-.25,0,.5,.5,.25,'#4e5c55');
+      makeBox(cx+x-.24,cy-.24,2.65,.48,.48,.18,'#e2b45e');
+    }
+    makeBox(cx-2.15,cy-.25,2.85,4.3,.5,.28,{top:'#d66a4d',side:'#9e3e38'});
+    makeBox(cx-2.45,cy-.32,3.13,4.9,.64,.22,{top:'#4a5150',side:'#303e42'});
+    makeBox(cx-1.85,cy-.20,2.35,3.7,.4,.20,'#c45440');
+    makeBox(cx-.18,cy-.25,2.55,.36,.5,.55,'#e2b45e');
+  }
+  torii(-9,-13);
+
+  function flowerBed(cx,cy,count,palette,radius=1.5) {
+    for(let i=0;i<count;i++) {
+      const a=random()*TAU,r=Math.sqrt(random())*radius;
+      const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+      if(pond(Math.round(x),Math.round(y)) || (Math.abs(x-pcx)<5.8 && Math.abs(y-pcy)<5.8)) continue;
+      const h=.22+random()*.35;
+      makeBox(x-.045,y-.045,0,.09,.09,h,'#4f8d55',{stroke:'transparent'});
+      makeBox(x-.12,y-.12,h,.24,.24,.20,palette[Math.floor(random()*palette.length)],{stroke:'transparent'});
+      if(i%3===0) makeBox(x+.08,y-.03,h*.55,.20,.10,.08,'#78ad62',{stroke:'transparent'});
+    }
+  }
+  const flowerPalettes=[['#f6a6bd','#ffd0d8','#f7d27a'],['#f4cf69','#fff0b0','#e89c62'],['#b99bd8','#e4b4e2','#f4a6bd'],['#f5eee0','#f4b4c4','#f2cf69']];
+  [[-14,-9],[-14,3],[-7,11],[3,12],[14,1],[3,-12],[-13,-13],[5,1],[-5,10]].forEach((p,i)=>flowerBed(p[0],p[1],13,flowerPalettes[i%flowerPalettes.length],1.45));
+
+  function bush(cx,cy,r=.9,palette=['#4b9159','#66a964','#83b86b']) {
+    cluster(cx,cy,.48,r,r,.65,palette,.85,.48);
+    if(random()>.35) makeBox(cx-.12,cy-.12,.95,.24,.24,.20,'#f2a6bd',{stroke:'transparent'});
+  }
+  [[-14,12],[14,11],[4,13],[-14,-12],[14,-11],[-6,12],[3,7]].forEach(p=>bush(p[0],p[1],.85));
+
+  // A bench and a few stepping stones by the pond.
+  makeBox(3.3,-3.5,.15,2.2,.65,.18,{top:'#b87b4c',side:'#76503c'});
+  makeBox(3.5,-3.5,0,.18,.45,.35,'#596b62'); makeBox(5.0,-3.5,0,.18,.45,.35,'#596b62');
+  makeBox(3.3,-3.85,.65,2.2,.16,.55,{top:'#c48850',side:'#76503c'});
+
+  // Small static petals on the ground make the blossom trees feel alive.
+  for(let i=0;i<45;i++) {
+    const x=-14+random()*8,y=-10+random()*18;
+    if(!pond(Math.round(x),Math.round(y))) makeBox(x,y,.05,.13,.13,.05,i%2?'#f2a5b9':'#ffd0d5',{stroke:'transparent'});
+  }
+
+  // --- Animation -----------------------------------------------------------
+  const petalColors=['#ffd0d8','#f5a7bd','#e98eae','#fff0dc'];
+  const petals=Array.from({length:42},()=>({
+    x:-13+random()*26,y:-12+random()*25,phase:random(),speed:.055+random()*.055,
+    drift:random()*TAU,size:.12+random()*.13,color:petalColors[Math.floor(random()*4)]
+  }));
+  const fireflies=Array.from({length:28},()=>({
+    x:-14+random()*28,y:-13+random()*27,z:1+random()*5,phase:random()*TAU,speed:.3+random()*.5
+  }));
+  const koi=Array.from({length:6},(_,i)=>({
+    phase:i/6*TAU,speed:.18+random()*.08,color:i%3===0?'#f4eee0':i%2?'#e98b4e':'#f2b45e'
+  }));
+  const stars=Array.from({length:90},()=>({x:random(),y:random(),r:.4+random()*1.2,a:.25+random()*.65}));
+
+  let width=0,height=0,dpr=1;
+  let yaw=-Math.PI/4,elevation=.40,zoom=1;
+  let autoOrbit=true,paused=false,themeName='sunset';
+  let lastTime=0,elapsed=0,lastFrame=0;
+  let pointerDown=false,lastPointerX=0,lastPointerY=0;
+  const target={x:0,y:0,z:6.1};
+
+  function resize() {
+    width=window.innerWidth;height=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+'px';canvas.style.height=height+'px';
+  }
+  window.addEventListener('resize',resize);resize();
+
+  function project(p) {
+    const x=p[0]-target.x,y=p[1]-target.y,z=p[2]-target.z;
+    const ce=Math.cos(elevation),se=Math.sin(elevation),ca=Math.cos(yaw),sa=Math.sin(yaw);
+    const scale=Math.min(width/54,height/50)*zoom;
+    return [
+      width/2+(-x*sa+y*ca)*scale,
+      height*.515+(se*(ca*x+sa*y)-ce*z)*scale
+    ];
+  }
+  function depth(p) {
+    const x=p[0]-target.x,y=p[1]-target.y,z=p[2]-target.z;
+    const ce=Math.cos(elevation),se=Math.sin(elevation),ca=Math.cos(yaw),sa=Math.sin(yaw);
+    return ce*(ca*x+sa*y)+se*z;
+  }
+  function viewDirection() {
+    const ce=Math.cos(elevation);
+    return [ce*Math.cos(yaw),ce*Math.sin(yaw),Math.sin(elevation)];
+  }
+
+  function drawSky(t) {
+    const theme=themes[themeName];
+    const gradient=ctx.createLinearGradient(0,0,0,height);
+    gradient.addColorStop(0,theme.skyTop);gradient.addColorStop(1,theme.skyBottom);
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
+    // Soft sun or moon and a halo.
+    const sx=width*.80,sy=height*.19,r=Math.min(width,height)*.055;
+    const halo=ctx.createRadialGradient(sx,sy,0,sx,sy,r*3.4);
+    halo.addColorStop(0,theme.sun+'88');halo.addColorStop(.35,theme.sun+'25');halo.addColorStop(1,theme.sun+'00');
+    ctx.fillStyle=halo;ctx.fillRect(sx-r*3.4,sy-r*3.4,r*6.8,r*6.8);
+    ctx.fillStyle=theme.sun;ctx.beginPath();ctx.arc(sx,sy,r,0,TAU);ctx.fill();
+    if(themeName==='night') {
+      ctx.fillStyle=themes.night.skyTop;ctx.beginPath();ctx.arc(sx+r*.38,sy-r*.18,r*.88,0,TAU);ctx.fill();
+      for(const s of stars) {
+        const twinkle=.65+.35*Math.sin(t*.8+s.x*30);
+        ctx.globalAlpha=s.a*twinkle;ctx.fillStyle='#e6edff';
+        ctx.beginPath();ctx.arc(s.x*width,s.y*height*.72,s.r,0,TAU);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    } else {
+      ctx.globalAlpha=.11;ctx.fillStyle='#fff4df';
+      for(let i=0;i<4;i++) {
+        const x=((i*.29+.08)*width+t*2)% (width+250)-125,y=height*(.25+i*.095);
+        ctx.beginPath();ctx.ellipse(x,y,90,13,0,0,TAU);ctx.fill();
+        ctx.beginPath();ctx.ellipse(x+45,y-8,55,18,0,0,TAU);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+    // Grounding shadow beneath the floating island.
+    ctx.save();ctx.translate(width/2,height*.82);ctx.scale(1,.22);
+    const groundShadow=ctx.createRadialGradient(0,0,0,0,0,width*.30);
+    groundShadow.addColorStop(0,'rgba(8,20,28,.28)');groundShadow.addColorStop(1,'rgba(8,20,28,0)');
+    ctx.fillStyle=groundShadow;ctx.beginPath();ctx.arc(0,0,width*.30,0,TAU);ctx.fill();ctx.restore();
+  }
+
+  function collectFaces(boxes,view) {
+    const faces=[];
+    for(const b of boxes) {
+      for(const f of b.faces) {
+        const facing=f.n[0]*view[0]+f.n[1]*view[1]+f.n[2]*view[2];
+        if(facing<=0) continue;
+        const points=new Array(f.v.length);
+        let d=0;
+        for(let i=0;i<f.v.length;i++) {
+          points[i]=project(f.v[i]);d+=depth(f.v[i]);
+        }
+        faces.push({points,d:d/f.v.length,c:shaded(f.c,f.f,themeName),alpha:b.alpha,stroke:b.stroke,lineWidth:b.lineWidth});
+      }
+    }
+    faces.sort((a,b)=>a.d-b.d);
+    return faces;
+  }
+
+  function drawFaces(faces) {
+    for(const f of faces) {
+      ctx.globalAlpha=f.alpha;
+      ctx.beginPath();ctx.moveTo(f.points[0][0],f.points[0][1]);
+      for(let i=1;i<f.points.length;i++) ctx.lineTo(f.points[i][0],f.points[i][1]);
+      ctx.closePath();ctx.fillStyle=f.c;ctx.fill();
+      if(f.lineWidth>0 && f.stroke!=='transparent') {
+        ctx.strokeStyle=f.stroke;ctx.lineWidth=f.lineWidth;ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function drawGlows(t) {
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    const night=themeName==='night'?1:.35;
+    for(const g of glows) {
+      const p=project(g.p),r=g.radius*Math.min(width/54,height/50)*zoom;
+      const pulse=.88+.12*Math.sin(t*2+g.p[0]);
+      const gradient=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);
+      const c=rgb(g.color);
+      gradient.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${g.strength*night*pulse})`);
+      gradient.addColorStop(.35,`rgba(${c[0]},${c[1]},${c[2]},${g.strength*.35*night})`);
+      gradient.addColorStop(1,`rgba(${c[0]},${c[1]},${c[2]},0)`);
+      ctx.fillStyle=gradient;ctx.fillRect(p[0]-r*3.2,p[1]-r*3.2,r*6.4,r*6.4);
+    }
+    ctx.restore();
+  }
+
+  function dynamicScene(t) {
+    const boxes=[];
+    // Falling cherry petals, each with its own drifting path.
+    for(const p of petals) {
+      const cycle=(t*p.speed+p.phase)%1;
+      const z=18.5-cycle*18.1;
+      const x=p.x+Math.sin(t*.65+p.drift)*1.25+cycle*1.8;
+      const y=p.y+Math.cos(t*.48+p.drift)*.85;
+      boxes.push(makeDynamicBox(x,y,z,p.size,p.size,.07,p.color));
+    }
+    // Koi trace slow ellipses in the pond.
+    for(const k of koi) {
+      const a=t*k.speed+k.phase;
+      const x=9+Math.cos(a)*2.65,y=-6+Math.sin(a)*1.65;
+      boxes.push(makeDynamicBox(x-.34,y-.14,.18,.68,.28,.12,k.color));
+      boxes.push(makeDynamicBox(x+.12,y-.11,.30,.22,.22,.05,'#fff1d5'));
+    }
+    // Tiny moving highlights on the water.
+    for(let i=0;i<13;i++) {
+      const x=5.2+(i*1.37)%8.2,y=-8.4+(i*1.91)%4.8;
+      if(!pond(Math.round(x),Math.round(y))) continue;
+      const alpha=.18+.18*Math.sin(t*1.4+i);
+      boxes.push(makeDynamicQuad([[x-.35,y-.06,.17],[x+.35,y-.06,.17],[x+.35,y+.06,.17],[x-.35,y+.06,.17]],
+        '#d0f4df',alpha));
+    }
+    if(themeName==='night') {
+      for(const f of fireflies) {
+        const x=f.x+Math.sin(t*f.speed+f.phase)*1.1;
+        const y=f.y+Math.cos(t*f.speed*.8+f.phase)*.8;
+        const z=f.z+Math.sin(t*.7+f.phase)*.45;
+        boxes.push(makeDynamicBox(x,y,z,.13,.13,.13,'#ffe59a'));
+        glows.push({p:[x,y,z],color:'#ffe59a',radius:.32,strength:.65});
+      }
+    }
+    return boxes;
+  }
+
+  // Dynamic boxes use the same face description as the static world, but are
+  // kept in a separate list so the garden itself is built only once.
+  function makeDynamicBox(x,y,z,w,d,h,color) {
+    const b=makeBox(x,y,z,w,d,h,color,{stroke:'transparent'});
+    staticBoxes.pop();
+    return b;
+  }
+  function makeDynamicQuad(points,color,alpha) {
+    const b=quad(points,color,{alpha,stroke:'transparent'});
+    staticBoxes.pop();
+    return b;
+  }
+
+  function render(t) {
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    drawSky(t);
+    const view=viewDirection();
+    const dynamic=dynamicScene(t);
+    // Fireflies are transient glows; remove them before the next frame.
+    const faces=collectFaces(staticBoxes.concat(dynamic),view);
+    drawFaces(faces);
+    drawGlows(t);
+    if(themeName==='night') {
+      // Remove firefly glows, retaining the permanent lantern and finial lights.
+      glows.splice(glows.length-fireflies.length,fireflies.length);
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if(!lastFrame) lastFrame=now;
+    const delta=Math.min((now-lastFrame)/1000,.05);lastFrame=now;
+    if(!paused) elapsed+=delta;
+    if(autoOrbit && !pointerDown && !paused) yaw+=delta*.075;
+    // Cap the canvas work to a calm, consistent 30 fps.
+    if(now-lastTime<1000/30) return;
+    lastTime=now;
+    render(elapsed);
+  }
+
+  function setTheme(name) {
+    themeName=name;
+    document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===name));
+    shadeCache.clear();
+  }
+  document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
+  const orbitButton=document.getElementById('orbit');
+  orbitButton.addEventListener('click',()=>{autoOrbit=!autoOrbit;orbitButton.classList.toggle('active',autoOrbit);});
+  document.getElementById('reset').addEventListener('click',()=>{yaw=-Math.PI/4;elevation=.40;zoom=1;});
+  const pauseButton=document.getElementById('pause');
+  pauseButton.addEventListener('click',()=>{
+    paused=!paused;pauseButton.classList.toggle('active',paused);
+    pauseButton.querySelector('.icon').textContent=paused?'▶':'Ⅱ';
+    pauseButton.querySelector('.label').textContent=paused?'Resume':'Pause';
+  });
+  canvas.addEventListener('pointerdown',e=>{
+    pointerDown=true;lastPointerX=e.clientX;lastPointerY=e.clientY;
+    canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!pointerDown)return;
+    yaw-=(e.clientX-lastPointerX)*.008;
+    elevation=clamp(elevation+(e.clientY-lastPointerY)*.006,.25,1.22);
+    lastPointerX=e.clientX;lastPointerY=e.clientY;
+  });
+  function endDrag(){pointerDown=false;canvas.classList.remove('dragging');}
+  canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.62,1.85);},{passive:false});
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space'){e.preventDefault();pauseButton.click();}
+    if(e.key.toLowerCase()==='r'){yaw=-Math.PI/4;elevation=.40;zoom=1;}
+    if(e.key==='1')setTheme('dawn');if(e.key==='2')setTheme('sunset');if(e.key==='3')setTheme('night');
+  });
+  document.getElementById('cubeCount').textContent=staticBoxes.length.toLocaleString()+' voxels';
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
