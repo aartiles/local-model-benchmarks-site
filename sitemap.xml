@@ -424,6 +424,9 @@
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/whiteout-protocol-tensorfold/</loc>
   </url>
   <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/wild-west-showdown-3d-deepseek-v4.1-flash-1214-27bpw-sushi-v193-tenaz-0110-dsh/</loc>
+  </url>
+  <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/demos/wild-west-showdown-3d-sushi-v124-tenaz/</loc>
   </url>
   <url>
@@ -917,6 +920,9 @@
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/whiteout-protocol-tensorfold/</loc>
+  </url>
+  <url>
+    <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/wild-west-showdown-3d-deepseek-v4.1-flash-1214-27bpw-sushi-v193-tenaz-0110-dsh/</loc>
   </url>
   <url>
     <loc>https://aartiles.github.io/local-model-benchmarks-site/runs/wild-west-showdown-3d-sushi-v124-tenaz/</loc>
